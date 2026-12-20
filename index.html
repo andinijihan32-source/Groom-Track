@@ -18,40 +18,10 @@
     .star-twinkle { animation: twinkle 2s ease-in-out infinite; }
     .card-hover { transition: transform 0.22s ease, box-shadow 0.22s ease; }
     .card-hover:hover { transform: translateY(-3px); box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.16); }
-    .tab-active { background: linear-gradient(135deg, #ec4899 0%, #6366f1 55%, #0ea5e9 100%); color: #fff; box-shadow: 0 6px 16px rgba(99, 102, 241, 0.30); }
-    /* Rich N2K-inspired ambient multi-color background */
-    .groomtrack-bg {
-      background-color: #fdf4ff;
-      background-image:
-        radial-gradient(at 8% 12%, rgba(244, 114, 182, 0.24) 0px, transparent 48%),
-        radial-gradient(at 92% 10%, rgba(56, 189, 248, 0.26) 0px, transparent 48%),
-        radial-gradient(at 85% 55%, rgba(250, 204, 21, 0.22) 0px, transparent 45%),
-        radial-gradient(at 12% 72%, rgba(52, 211, 153, 0.24) 0px, transparent 48%),
-        radial-gradient(at 52% 95%, rgba(167, 139, 250, 0.22) 0px, transparent 50%),
-        linear-gradient(135deg, #fff1f7 0%, #eff6ff 35%, #fefce8 68%, #ecfdf5 100%);
-      background-attachment: fixed;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
+    .tab-active { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
   </style>
 </head>
-<body class="groomtrack-bg text-slate-800 min-h-screen flex flex-col relative overflow-x-hidden">
-  <!-- AMBIENT COLORFUL BLOBS (DECORATIVE BACKGROUND) -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-pink-300/25 blur-3xl"></div>
-    <div class="absolute top-16 -right-24 w-96 h-96 rounded-full bg-sky-300/25 blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/3 w-80 h-80 rounded-full bg-amber-200/25 blur-3xl"></div>
-    <div class="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-emerald-300/25 blur-3xl"></div>
-  </div>
-
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50/30 to-teal-50/30 text-slate-800 min-h-screen flex flex-col">
 
   <!-- STICKY SAFETY BAR (QUICK HIDE & STOP SAFELY) -->
   <div id="safety-bar" class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur text-white px-4 py-2 shadow-md border-b border-slate-700">
@@ -113,8 +83,8 @@
 
   <!-- AUTH SCREEN (DAFTAR & MASUK) -->
   <div id="auth-screen" class="flex-1 flex items-center justify-center p-4">
-    <div class="max-w-md w-full glass-card rounded-3xl shadow-2xl border-2 border-white/80 overflow-hidden fade-in">
-      <div class="bg-gradient-to-r from-pink-600 via-indigo-600 to-sky-500 p-6 text-white text-center">
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden fade-in">
+      <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-teal-600 p-6 text-white text-center">
         <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm text-3xl mb-3 shadow-inner">🦉</div>
         <h1 class="text-2xl font-extrabold tracking-tight text-white">GROOMTRACK</h1>
         <p class="text-teal-100 text-[11px] font-bold tracking-wider uppercase mt-1">Grooming Pattern Tracking and Recognition</p>
@@ -172,7 +142,7 @@
   <!-- MAIN APP SCREEN -->
   <div id="main-app" class="hidden flex-1 flex flex-col">
     <!-- NAVBAR -->
-    <header class="glass-nav border-b border-pink-200/70 shadow-xs sticky top-[44px] sm:top-[48px] z-40">
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-[44px] sm:top-[48px] z-40">
       <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">🛡️</div>
@@ -196,7 +166,7 @@
     <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
 
       <!-- XP PROGRESS BAR -->
-      <div class="glass-card rounded-2xl p-4 shadow-sm border border-indigo-200/70 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <span class="text-2xl">⭐</span>
           <div>
@@ -212,7 +182,7 @@
       <!-- ==================== TAB 1: MODUL 3R ==================== -->
       <section id="view-modul" class="space-y-6 fade-in">
         <!-- Stage Stepper -->
-        <div class="grid grid-cols-3 gap-2 sm:gap-4 glass-card p-3 rounded-2xl shadow-sm border border-pink-200/70">
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 bg-white p-3 rounded-2xl shadow-sm border border-slate-200">
           <button onclick="selectStage(1)" id="step-btn-1" class="p-3 rounded-xl text-left border-2 border-indigo-600 bg-indigo-50 transition cursor-pointer">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-extrabold uppercase text-indigo-600">Tahap 1</span>
@@ -244,7 +214,7 @@
         <!-- STAGE 1: REALIZE -->
         <div id="stage-1-content" class="space-y-6">
           <!-- Bagian 1: Berita -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90 card-hover">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 card-hover">
             <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold mb-3">Bagian 1 • Studi Kasus Nyata</span>
             <h2 class="text-xl font-extrabold text-slate-900">Pilu Siswi SMP di Sukabumi Jadi Korban Dugaan <em>Child Grooming</em></h2>
             <p class="text-sm text-slate-600 mt-3 leading-relaxed">
@@ -265,13 +235,13 @@
           </div>
 
           <!-- Bagian 2: Video Lokal & Kartu Lirik Berilustrasi -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90 card-hover">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 card-hover">
             <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold mb-3">Bagian 2 • Lagu Pengingat & Bedah Lirik Utuh</span>
             <h2 class="text-xl font-extrabold text-slate-900 mb-3">Lagu Pengingat Batas Diri: "Ini Area Privasiku"</h2>
 
             <!-- Video Player (Muncul otomatis saat video.mp4 tersedia di folder deploy) -->
-            <div id="video-wrapper" class="hidden max-w-2xl mx-auto rounded-2xl overflow-hidden bg-slate-900 shadow-md mb-5">
-              <video id="lesson-video" class="w-full aspect-video" controls playsinline preload="metadata"></video>
+            <div id="video-wrapper" class="max-w-2xl mx-auto rounded-2xl overflow-hidden bg-slate-900 shadow-md mb-5">
+              <video id="lesson-video" class="w-full aspect-video" controls playsinline preload="metadata" onerror="var fb=document.getElementById('yt-fallback-wrap');if(fb){this.classList.add('hidden');fb.classList.remove('hidden');}"><source src="assets/videos/video.mp4" type="video/mp4">Your browser does not support HTML5 video.</video><div id="yt-fallback-wrap" class="hidden aspect-video w-full"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/E5FrDD6B2R8?si=D-G4zlyXbgEhU29D&playsinline=1&rel=0" title="I2ASPO Tim N2K SMP Negeri 5 Yogyakarta" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
             </div>
 
             <!-- Kartu Lirik Berilustrasi (Selalu tampil rapi & cerah di semua perangkat) -->
@@ -281,7 +251,7 @@
                   <span class="text-xl">🎵</span>
                   <span class="font-extrabold text-indigo-950 text-sm">Lirik Lagu "Ini Area Privasiku"</span>
                 </div>
-                <a href="https://youtu.be/E5FrDD6B2R8" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-white px-3 py-1.5 rounded-lg border border-indigo-200 shadow-xs transition">
+                <a href="https://youtu.be/E5FrDD6B2R8?si=D-G4zlyXbgEhU29D" target="_blank" rel="noopener noreferrer" referrerpolicy="strict-origin-when-cross-origin" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-white px-3 py-1.5 rounded-lg border border-indigo-200 shadow-xs transition">
                   ▶ Tonton Video Gerakan di YouTube ↗
                 </a>
               </div>
@@ -383,7 +353,7 @@
           </div>
 
           <!-- Bagian 4: Kuis Tahap 1 -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b">
               <div>
                 <span class="text-xs font-extrabold uppercase text-indigo-600">Evaluasi Tahap 1</span>
@@ -402,7 +372,7 @@
         <!-- STAGE 2: RECOGNIZE -->
         <div id="stage-2-content" class="hidden space-y-6">
           <!-- Simulasi Chat Raka -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b">
               <div>
                 <span class="text-xs font-extrabold uppercase text-indigo-600">Bagian 1 • Simulasi Interaktif</span>
@@ -423,7 +393,7 @@
           </div>
 
           <!-- Perpustakaan Pola 5D -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-3">Bagian 2 • Perpustakaan Pola 5D (Online & Offline)</span>
             <h2 class="text-xl font-extrabold text-slate-900 mb-3">5 Tahapan Jebakan Pelaku <em>Child Grooming</em></h2>
             <div class="hidden md:block overflow-x-auto">
@@ -476,7 +446,7 @@
           </div>
 
           <!-- Kuis Tahap 2 -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b">
               <div>
                 <span class="text-xs font-extrabold uppercase text-indigo-600">Evaluasi Tahap 2</span>
@@ -495,7 +465,7 @@
         <!-- STAGE 3: RESPOND -->
         <div id="stage-3-content" class="hidden space-y-6">
           <!-- Materi Jurus 4T -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold mb-3">Bagian 1 • Jurus 4T (Online & Offline)</span>
             <h2 class="text-xl font-extrabold text-slate-900 mb-3">Memutus Jebakan dengan Jurus 4T: Tolak • Tandai • Tutup • Terbuka</h2>
             <div class="grid sm:grid-cols-2 gap-4 text-sm">
@@ -519,7 +489,7 @@
           </div>
 
           <!-- 3 Contoh Simulasi Terbimbing -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold mb-3">Bagian 2 • 3 Contoh Penerapan Jurus 4T</span>
             <div class="space-y-3 text-sm">
               <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200">
@@ -535,7 +505,7 @@
           </div>
 
           <!-- Kuis Menjodohkan Tahap 3 -->
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b">
               <div>
                 <span class="text-xs font-extrabold uppercase text-indigo-600">Evaluasi Tahap 3</span>
@@ -609,7 +579,7 @@
 
       <!-- ==================== TAB 2: RUANG CERITA ==================== -->
       <section id="view-cerita" class="hidden space-y-6 fade-in">
-        <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-xl font-extrabold text-slate-900">💬 Ruang Cerita Aman</h2>
             <span class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">Identitas Anonim Terlindungi</span>
@@ -630,26 +600,25 @@
 
       <!-- ==================== TAB 3: JURNALKU ==================== -->
       <section id="view-jurnal" class="hidden space-y-6 fade-in">
-        <div id="journal-pin-gate" class="hidden glass-card rounded-2xl p-8 shadow-sm border border-white/90 max-w-md mx-auto text-center">
+        <div id="journal-pin-gate" class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 max-w-md mx-auto text-center">
           <div class="w-12 h-12 rounded-2xl bg-violet-100 text-violet-700 flex items-center justify-center text-2xl mx-auto mb-3">🔐</div>
-          <h2 class="text-lg font-extrabold text-slate-900">Jurnalku Terkunci</h2>
-          <p id="journal-pin-desc" class="text-xs text-slate-500 mt-1 mb-4">Masukkan PIN 4 digit yang kamu buat untuk membuka catatan harianmu.</p>
+          <h2 class="text-lg font-extrabold text-slate-900">Jurnalku (100% Privat)</h2>
+          <p id="journal-pin-desc" class="text-xs text-slate-500 mt-1 mb-4">Buat PIN 4 digit agar catatan harianmu tetap rahasia dan hanya bisa dibuka olehmu.</p>
           <input type="password" id="journal-pin-input" maxlength="4" pattern="[0-9]*" inputmode="numeric" placeholder="••••" class="w-36 text-center tracking-[0.5em] font-extrabold text-xl py-2.5 rounded-xl border border-slate-300 focus:border-violet-500 outline-none mb-3" />
           <p id="journal-pin-error" class="hidden text-xs text-rose-600 mb-2"></p>
-          <div class="flex items-center justify-center gap-2">
+          <div>
             <button onclick="unlockJournal()" class="bg-violet-600 hover:bg-violet-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition cursor-pointer">Buka Jurnalku</button>
-            <button id="btn-cancel-pin" onclick="cancelSetPin()" class="hidden bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm transition cursor-pointer">Batal</button>
           </div>
         </div>
 
-        <div id="journal-main" class="space-y-6">
-          <div class="glass-card rounded-2xl p-6 shadow-sm border border-white/90">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div id="journal-main" class="hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
               <div>
                 <h2 class="text-xl font-extrabold text-slate-900">📔 Dear Diary — Ruang Refleksi Pribadi</h2>
-                <p class="text-xs text-slate-500">Langsung tulis ceritamu dengan nyaman. Catatan ini hanya tersimpan di perangkat dan akunmu sendiri.</p>
+                <p class="text-xs text-slate-500">Catatan ini hanya tersimpan di perangkat dan akunmu sendiri.</p>
               </div>
-              <button id="btn-journal-lock" onclick="lockJournal()" class="text-xs font-bold bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 px-3 py-1.5 rounded-lg cursor-pointer">🔒 Pasang PIN Privasi (Opsional)</button>
+              <button onclick="lockJournal()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg cursor-pointer">🔒 Kunci Jurnal</button>
             </div>
 
             <form onsubmit="saveJournalEntry(event)" class="space-y-4">
@@ -695,6 +664,19 @@
             <h3 class="text-lg font-extrabold text-slate-900 mt-3">Lingkaran Aman Pribadiku</h3>
             <div id="help-safe-circle-list" class="mt-2 text-sm text-slate-600">
               <p class="text-xs text-slate-400 italic">Belum ada data. Lengkapi Kartu Aman Pribadi di Tahap 3 atau segera hubungi Ibu, Ayah, atau Guru BK di sekolahmu.</p>
+            </div>
+          </div>
+
+          <div id="guru-bk-contact-card" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 md:col-span-2">
+            <span id="guru-bk-badge" class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-700 text-xs font-extrabold">Konseling Sekolah • WhatsApp</span>
+            <h3 id="guru-bk-title" class="text-lg font-extrabold text-slate-900 mt-3">Guru BK</h3>
+            <p id="guru-bk-desc" class="text-xs text-slate-600 mt-1 leading-relaxed">Hubungi Guru BK untuk mendapatkan bantuan dan pendampingan.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <a id="guru-bk-wa-btn" href="https://wa.me/6285188140101" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-sm">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5.016l-1.406 5.141 5.266-1.375c1.484.813 3.156 1.25 4.766 1.25 5.516 0 9.969-4.453 9.969-9.969s-4.453-10.032-9.969-10.032zm5.828 14.156c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.156.109-1.859-.109-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.25-5.063-4.453-.141-.203-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.766-.375s.375 0 .547.016c.172.016.406-.063.641.484.25.578.828 2.016.906 2.172.078.156.125.328.031.531-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.453.297.141.469.125.641-.078.172-.203.734-.859.938-1.156.188-.297.391-.25.656-.156.266.094 1.703.803 1.999.953.297.156.5.234.578.359.078.141.078.797-.172 1.5z"/></svg>
+                <span id="guru-bk-btn-label">Hubungi Guru BK</span>
+              </a>
+              <span class="text-xs font-semibold text-slate-500">085188140101</span>
             </div>
           </div>
         </div>
@@ -828,6 +810,14 @@
       { id: 6, author: "Pohon Pinus #208", time: "3 hari lalu", text: "Hari ini aku baru ngisi My Safety Card di Tahap 3 dan nulis nama Mama sama Bestie di Lingkaran Aman. Rasanya tenang banget tahu kalau aku nggak harus ngadepin hal-hal aneh di internet sendirian.", likes: 28, liked: false, comments: ["Semangat terus, jangan lupa cerita ke orang dewasa yang kamu percaya ya!"] }
     ];
 
+    const presetSupportCommentsEN = [
+      "So proud you spoke up! 🤍",
+      "Remember, this is not your fault at all.",
+      "You did the right thing by saving the evidence and telling a trusted adult.",
+      "I support you, you are not alone!",
+      "Awesome job saying NO!"
+    ];
+
     const presetSupportComments = [
       "Kamu hebat banget udah berani cerita! 🤍",
       "Inget ya, ini bukan salah kamu. Kamu berhak aman!",
@@ -909,20 +899,20 @@
     function handleRegister(e) {
       e.preventDefault();
       const code = document.getElementById("reg-code").value.trim().toUpperCase();
-      const nickname = document.getElementById("reg-nickname").value.trim() || "Teman Hebat";
+      const nickname = document.getElementById("reg-nickname").value.trim() || (currentLang === "en" ? "Great Friend" : "Teman Hebat");
       const password = document.getElementById("reg-password").value;
       const confirm = document.getElementById("reg-confirm").value;
       const errEl = document.getElementById("reg-error");
 
       if (password !== confirm) {
-        errEl.textContent = "Konfirmasi password tidak cocok.";
+        errEl.textContent = (window.EXTRA_I18N?.[currentLang]?.authErrorPassMismatch) || (currentLang === "en" ? "Password confirmation does not match." : "Konfirmasi password tidak cocok.");
         errEl.classList.remove("hidden");
         return;
       }
 
       const db = getUsersDB();
       if (db[code]) {
-        errEl.textContent = "Kode Peserta sudah terdaftar. Silakan masuk menggunakan akun tersebut.";
+        errEl.textContent = (currentLang === "en" ? "Participant Code is already registered. Please sign in with that account." : "Kode Peserta sudah terdaftar. Silakan masuk menggunakan akun tersebut.");
         errEl.classList.remove("hidden");
         return;
       }
@@ -930,7 +920,7 @@
       errEl.classList.add("hidden");
       db[code] = {
         code, nickname, password,
-        alias: `Penjaga Batas #${Math.floor(100 + Math.random() * 899)}`,
+        alias: `${currentLang === "en" ? "Boundary Keeper" : "Penjaga Batas"} #${Math.floor(100 + Math.random() * 899)}`,
         unlockedStage: 1,
         scores: { s1: null, s2: null, s3: null },
         safetyCard: null, journalPin: null, journals: []
@@ -946,7 +936,7 @@
       const errEl = document.getElementById("login-error");
       const db = getUsersDB();
       if (!db[code] || db[code].password !== password) {
-        errEl.textContent = "Kode Peserta atau Password salah.";
+        errEl.textContent = (currentLang === "en" ? "Invalid Participant Code or Password." : "Kode Peserta atau Password salah.");
         errEl.classList.remove("hidden");
         return;
       }
@@ -958,8 +948,8 @@
       const db = getUsersDB();
       if (!db["SMP5-001"]) {
         db["SMP5-001"] = {
-          code: "SMP5-001", nickname: "Teman Hebat", password: "123",
-          alias: "Awan Pelindung #501", unlockedStage: 1,
+          code: "SMP5-001", nickname: (currentLang === "en" ? "Great Friend" : "Teman Hebat"), password: "123",
+          alias: (currentLang === "en" ? "Shield Cloud #501" : "Awan Pelindung #501"), unlockedStage: 1,
           scores: { s1: null, s2: null, s3: null },
           safetyCard: null, journalPin: null, journals: []
         };
@@ -1010,7 +1000,9 @@
       if ((currentUser.scores.s3 || 0) >= 7) xp += 100;
       const pct = Math.max(10, Math.round((xp / 300) * 100));
       document.getElementById("xp-progress-bar").style.width = `${pct}%`;
-      const titles = { 0: "Penjelajah Awal", 100: "Sadar Batas (Realize)", 200: "Detektif Pola 5D (Recognize)", 300: "Duta Pelindung Diri 3R" };
+      const titles = currentLang === "en"
+        ? { 0: "Early Explorer", 100: "Boundary Aware (Realize)", 200: "5D Pattern Detective (Recognize)", 300: "3R Self-Protection Ambassador" }
+        : { 0: "Penjelajah Awal", 100: "Sadar Batas (Realize)", 200: "Detektif Pola 5D (Recognize)", 300: "Duta Pelindung Diri 3R" };
       document.getElementById("xp-level-label").textContent = `${titles[xp]} (${xp} / 300 XP)`;
     }
 
@@ -1031,18 +1023,14 @@
       document.getElementById(`view-${tabName}`).classList.remove("hidden");
 
       if (tabName === "jurnal") {
-        const lockBtn = document.getElementById("btn-journal-lock");
-        if (currentUser.journalPin && currentUser.journalLocked) {
-          document.getElementById("journal-main").classList.add("hidden");
-          document.getElementById("journal-pin-gate").classList.remove("hidden");
-          document.getElementById("btn-cancel-pin").classList.add("hidden");
-          document.getElementById("journal-pin-desc").textContent = "Masukkan PIN 4 digit kamu untuk membuka catatan harian.";
-        } else {
-          document.getElementById("journal-pin-gate").classList.add("hidden");
-          document.getElementById("journal-main").classList.remove("hidden");
-          lockBtn.textContent = currentUser.journalPin ? "🔒 Kunci Jurnal" : "🔒 Pasang PIN Privasi (Opsional)";
-          renderJournalEntries();
-        }
+        const desc = document.getElementById("journal-pin-desc");
+        desc.textContent = currentLang === "en"
+          ? (currentUser.journalPin
+              ? "Enter your 4-digit PIN to open your journal entries."
+              : "Create a new 4-digit PIN to keep your journal entries private.")
+          : (currentUser.journalPin
+              ? "Masukkan PIN 4 digit kamu untuk membuka catatan harian."
+              : "Buat PIN 4 digit baru agar catatan harianmu tetap rahasia.");
       }
     }
 
@@ -1054,11 +1042,11 @@
         if (i <= unlocked) {
           btn.classList.remove("opacity-75", "bg-slate-50", "border-slate-200");
           btn.classList.add("bg-white", "border-indigo-200");
-          badge.textContent = currentUser.scores[`s${i}`] >= 7 ? `✅ Lulus (${currentUser.scores[`s${i}`]}/10)` : "Terbuka";
+          badge.textContent = currentUser.scores[`s${i}`] >= 7 ? (currentLang === "en" ? `✅ Passed (${currentUser.scores[`s${i}`]}/10)` : `✅ Lulus (${currentUser.scores[`s${i}`]}/10)`) : (currentLang === "en" ? "Unlocked" : "Terbuka");
           badge.className = "text-xs font-bold text-emerald-600";
         } else {
           btn.classList.add("opacity-75", "bg-slate-50", "border-slate-200");
-          badge.textContent = "🔒 Terkunci";
+          badge.textContent = currentLang === "en" ? "🔒 Locked" : "🔒 Terkunci";
           badge.className = "text-xs font-bold text-slate-400";
         }
       }
@@ -1067,7 +1055,7 @@
 
     function selectStage(stageNum) {
       if (stageNum > (currentUser.unlockedStage || 1)) {
-        alert(`Selesaikan kuis Tahap ${stageNum - 1} dengan skor minimal 7 benar terlebih dahulu untuk membuka Tahap ${stageNum}.`);
+        alert(currentLang === "en" ? `Complete Stage ${stageNum - 1} quiz with at least 7 correct first to unlock Stage ${stageNum}.` : `Selesaikan kuis Tahap ${stageNum - 1} dengan skor minimal 7 benar terlebih dahulu untuk membuka Tahap ${stageNum}.`);
         return;
       }
       [1, 2, 3].forEach((n) => {
@@ -1239,13 +1227,38 @@
       `;
     }
 
+    function getSeedStoriesByLang(lang) {
+      if (lang === "en" && typeof defaultDummyStoriesEN !== "undefined" && Array.isArray(defaultDummyStoriesEN)) {
+        return defaultDummyStoriesEN;
+      }
+      return defaultDummyStories;
+    }
+
     function getStories() {
       const saved = localStorage.getItem("groomtrack_stories");
+      const lang = typeof currentLang !== "undefined" ? currentLang : (localStorage.getItem("groomtrack_lang") || "id");
       if (!saved) {
-        localStorage.setItem("groomtrack_stories", JSON.stringify(defaultDummyStories));
-        return defaultDummyStories;
+        const seed = getSeedStoriesByLang(lang);
+        localStorage.setItem("groomtrack_stories", JSON.stringify(seed));
+        return seed;
       }
-      return JSON.parse(saved);
+      try {
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return getSeedStoriesByLang(lang);
+        const idIds = defaultDummyStories.map(s => s.id).join(",");
+        const enIds = (typeof defaultDummyStoriesEN !== "undefined" ? defaultDummyStoriesEN : []).map(s => s.id).join(",");
+        const curIds = parsed.map(s => s.id).join(",");
+        const onlySeedIds = parsed.every(s => [1, 2, 3, 4, 5, 6].includes(s.id));
+        if (lang === "en" && curIds === idIds && onlySeedIds && typeof defaultDummyStoriesEN !== "undefined") {
+          return defaultDummyStoriesEN;
+        }
+        if (lang === "id" && curIds === enIds && onlySeedIds) {
+          return defaultDummyStories;
+        }
+        return parsed;
+      } catch (e) {
+        return getSeedStoriesByLang(lang);
+      }
     }
 
     function saveStories(stories) { localStorage.setItem("groomtrack_stories", JSON.stringify(stories)); }
@@ -1267,11 +1280,11 @@
           <p class="text-sm text-slate-700 leading-relaxed">${st.text}</p>
           <div class="pt-2 border-t flex flex-wrap items-center gap-3">
             <button onclick="toggleLikeStory(${st.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${st.liked ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-600 hover:bg-rose-50"} transition cursor-pointer">
-              ❤️ ${st.likes} Peluk Hangat
+              ❤️ ${st.likes} ${currentLang === "en" ? "Warm Hugs" : "Peluk Hangat"}
             </button>
             <select onchange="addPresetComment(${st.id}, this)" class="text-xs bg-slate-100 text-slate-700 font-semibold px-3 py-1.5 rounded-xl outline-none cursor-pointer">
-              <option value="">💬 Kirim Dukungan Positif...</option>
-              ${presetSupportComments.map((c) => `<option value="${c}">${c}</option>`).join("")}
+              <option value="">${currentLang === "en" ? "💬 Send Positive Support..." : "💬 Kirim Dukungan Positif..."}</option>
+              ${(currentLang === "en" && typeof presetSupportCommentsEN !== "undefined" ? presetSupportCommentsEN : presetSupportComments).map((c) => `<option value="${c}">${c}</option>`).join("")}
             </select>
           </div>
           ${st.comments.length ? `
@@ -1289,7 +1302,7 @@
       const text = input.value.trim();
       if (!text) return;
       const stories = getStories();
-      stories.unshift({ id: Date.now(), author: currentUser.alias, time: "Baru saja", text, likes: 1, liked: true, comments: [] });
+      stories.unshift({ id: Date.now(), author: currentUser.alias, time: currentLang === "en" ? "Just now" : "Baru saja", text, likes: 1, liked: true, comments: [] });
       saveStories(stories);
       input.value = "";
       renderStories();
@@ -1321,49 +1334,28 @@
       const pin = document.getElementById("journal-pin-input").value.trim();
       const err = document.getElementById("journal-pin-error");
       if (!/^\d{4}$/.test(pin)) {
-        err.textContent = "PIN harus berupa 4 digit angka.";
+        err.textContent = (currentLang === "en" ? "PIN must be a 4-digit number." : "PIN harus berupa 4 digit angka.");
         err.classList.remove("hidden");
         return;
       }
       if (!currentUser.journalPin) {
         currentUser.journalPin = pin;
-        currentUser.journalLocked = false;
         syncUserData();
       } else if (currentUser.journalPin !== pin) {
-        err.textContent = "PIN salah. Silakan coba lagi.";
+        err.textContent = (currentLang === "en" ? "Incorrect PIN. Please try again." : "PIN salah. Silakan coba lagi.");
         err.classList.remove("hidden");
         return;
-      } else {
-        currentUser.journalLocked = false;
-        syncUserData();
       }
       err.classList.add("hidden");
       document.getElementById("journal-pin-input").value = "";
       document.getElementById("journal-pin-gate").classList.add("hidden");
       document.getElementById("journal-main").classList.remove("hidden");
-      document.getElementById("btn-journal-lock").textContent = "🔒 Kunci Jurnal";
       renderJournalEntries();
     }
 
     function lockJournal() {
-      document.getElementById("journal-pin-error").classList.add("hidden");
-      document.getElementById("journal-pin-input").value = "";
       document.getElementById("journal-main").classList.add("hidden");
       document.getElementById("journal-pin-gate").classList.remove("hidden");
-      if (!currentUser.journalPin) {
-        document.getElementById("journal-pin-desc").textContent = "Buat PIN 4 digit baru jika kamu ingin mengunci catatan harianmu.";
-        document.getElementById("btn-cancel-pin").classList.remove("hidden");
-      } else {
-        currentUser.journalLocked = true;
-        syncUserData();
-        document.getElementById("journal-pin-desc").textContent = "Masukkan PIN 4 digit kamu untuk membuka catatan harian.";
-        document.getElementById("btn-cancel-pin").classList.add("hidden");
-      }
-    }
-
-    function cancelSetPin() {
-      document.getElementById("journal-pin-gate").classList.add("hidden");
-      document.getElementById("journal-main").classList.remove("hidden");
     }
 
     function selectMood(mood) {
@@ -1381,7 +1373,7 @@
       if (!text) return;
       currentUser.journals.unshift({
         id: Date.now(),
-        date: new Date().toLocaleDateString("id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" }),
+        date: new Date().toLocaleDateString(currentLang === "en" ? "en-US" : "id-ID", { weekday: "long", year: "numeric", month: "long", day: "numeric" }),
         mood: selectedMood,
         text
       });
@@ -1393,7 +1385,7 @@
     function renderJournalEntries() {
       const list = document.getElementById("journal-entries-list");
       if (!currentUser.journals.length) {
-        list.innerHTML = `<p class="text-center text-xs text-slate-400 py-4">Belum ada catatan jurnal. Mulai tulis perasaanmu hari ini!</p>`;
+        list.innerHTML = `<p class="text-center text-xs text-slate-400 py-4">${currentLang === "en" ? "No journal entries yet. Start writing how you feel today!" : "Belum ada catatan jurnal. Mulai tulis perasaanmu hari ini!"}</p>`;
         return;
       }
       list.innerHTML = currentUser.journals.map((j) => `
@@ -1407,6 +1399,25 @@
       `).join("");
     }
 
+    window.GROOMTRACK_SYNC_ALL = function syncAllGroomtrackViews(lang) {
+      const activeLang = lang === "en" ? "en" : "id";
+      document.documentElement.lang = activeLang;
+      try {
+        if (typeof currentUser !== "undefined" && currentUser) {
+          if (typeof updateXPBar === "function") updateXPBar();
+          if (typeof updateStageUI === "function") updateStageUI();
+          if (typeof renderSafeCircleInHelp === "function") renderSafeCircleInHelp();
+          if (typeof renderJournalEntries === "function") renderJournalEntries();
+        }
+      } catch (e) {}
+      try {
+        if (typeof renderSimStep === "function") renderSimStep();
+      } catch (e) {}
+      try {
+        if (typeof renderStories === "function") renderStories();
+      } catch (e) {}
+    };
+
     window.addEventListener("DOMContentLoaded", () => {
       const activeCode = localStorage.getItem("groomtrack_active_code");
       const db = getUsersDB();
@@ -1415,5 +1426,1356 @@
       }
     });
   </script>
+
+  <script>
+    const GROOMTRACK_LANG_KEY = "groomtrack_lang";
+    let currentLang = localStorage.getItem(GROOMTRACK_LANG_KEY) || "id";
+
+    const i18n = {
+      id: {
+        pageTitle: "GROOMTRACK — Sadar Batas, Kenali Pola & Lindungi Diri",
+        safetyLabel: "Perlindungan Layar Cepat",
+        safetyHint: "(Tekan <kbd class=\"px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600 text-xs\">Esc</kbd> untuk menyamarkan)",
+        quickHideBtn: "Quick Hide",
+        stopSafelyBtn: "Stop Safely",
+        camBadge: "Catatan Belajar SMP • Kelas VIII",
+        camTitle: "Rangkuman Rumus Bangun Ruang Sisi Datar",
+        camSem: "Matematika Semester 2",
+        camFooterLeft: "Disimpan untuk persiapan ujian harian.",
+        camBack: "Kembali ke GROOMTRACK",
+        authSubtitle: "Grooming Pattern Tracking and Recognition",
+        authTagline: "Program Pencegahan Child Grooming Online & Offline (3R)",
+        tabLogin: "Masuk",
+        tabRegister: "Daftar Baru",
+        loginCodeLabel: "Kode Peserta",
+        loginCodePh: "Contoh: SMP5-001",
+        loginPassLabel: "Password",
+        loginPassPh: "Masukkan kata sandi",
+        loginBtn: "MASUK KE GROOMTRACK",
+        demoBtn: "⚡ Demo Akun Cepat (SMP5-001)",
+        regCodeLabel: "Kode Peserta",
+        regCodePh: "Contoh: SMP5-012",
+        regNickLabel: "Nama Sapaan / Panggilan Kamu",
+        regNickOpt: "(Opsional)",
+        regNickPh: "Boleh dikosongkan",
+        regPassLabel: "Password / Buat Kata Sandi",
+        regPassPh: "Buat kata sandi",
+        regConfirmLabel: "Konfirmasi Password",
+        regConfirmPh: "Ulangi kata sandi",
+        regBtn: "DAFTAR & MULAI BELAJAR",
+        helloPrefix: "Halo,",
+        navModul: "📚 Modul 3R",
+        navCerita: "💬 Ruang Cerita",
+        navJurnal: "📔 Jurnalku",
+        navBantuan: "🆘 Bantuan",
+        logoutBtn: "Keluar",
+        xpTitle: "Level Pelindung Diri",
+        xpTitles: {
+          0: "Penjelajah Awal",
+          100: "Sadar Batas (Realize)",
+          200: "Detektif Pola 5D (Recognize)",
+          300: "Duta Pelindung Diri 3R"
+        },
+        stageLabel: "Tahap",
+        stageActive: "Aktif",
+        stageUnlocked: "Terbuka",
+        stagePassedPrefix: "✅ Lulus",
+        stageLocked: "🔒 Terkunci",
+        s1Title: "1. Realize",
+        s1Sub: "Sadar Batas & Bahaya",
+        s2Title: "2. Recognize",
+        s2Sub: "Kenali Pola 5D & Rambu",
+        s3Title: "3. Respond",
+        s3Sub: "Jurus 4T & Kartu Aman",
+        newsBadge: "Bagian 1 • Studi Kasus Nyata",
+        newsTitle: "Pilu Siswi SMP di Sukabumi Jadi Korban Dugaan <em>Child Grooming</em>",
+        newsBody: "Seorang siswi kelas IX SMP di Kota Sukabumi menjadi korban dugaan <em>child grooming</em> atau eksploitasi anak secara daring. Pelaku yang berusia 21 tahun awalnya berkenalan dan membangun kedekatan melalui media sosial dengan mengaku sebagai senior di kegiatan ekstrakurikuler Pramuka. Setelah korban merasa percaya dan dekat, pelaku memanipulasi korban hingga mendapatkan foto dan video pribadi korban, lalu menyebarkannya ke media sosial, teman-teman korban, hingga ke nomor ponsel ibu korban.",
+        newsImpactsHeading: "Akibat yang Dialami Korban:",
+        newsImpacts: [
+          "<strong>Trauma Psikologis:</strong> Korban mengalami tekanan mental dan trauma berat sehingga membutuhkan pendampingan psikologis dari unit perlindungan anak.",
+          "<strong>Pendidikan Terhenti Sementara:</strong> Penyebaran konten pribadi terjadi saat korban mengikuti Tes Kemampuan Akademik (TKA), sehingga korban terpaksa berhenti bersekolah sementara waktu.",
+          "<strong>Hilangnya Privasi & Rasa Aman:</strong> Foto dan video pribadi korban tersebar luas tanpa izin hingga ke lingkungan keluarga dan teman sekolah."
+        ],
+        newsSource: "🔗 Baca Sumber Berita: detikJabar (27 April 2026) ↗",
+        newsNote: "Ancaman grooming sering dimulai dari perkenalan yang tampak ramah.",
+        songBadge: "Bagian 2 • Lagu Pengingat & Bedah Lirik Utuh",
+        songTitle: "Lagu Pengingat Batas Diri: \"Ini Area Privasiku\"",
+        videoLabel: "Video Utama (Lokal • HTML5)",
+        ytRefBtn: "▶ Referensi YouTube (E5FrDD6B2R8) ↗",
+        ytFallbackNote: "Jika tautan YouTube bermasalah atau diblokir jaringan, pemutar video lokal di atas tetap berfungsi penuh tanpa bergantung pada YouTube.",
+        lyricsHeading: "Lirik Lagu \"Ini Area Privasiku\"",
+        lyricsCards: [
+          { tag: "Bait 1 • Kepemilikan Diri", text: "\"Ini area privasiku, privasiku, privasiku. Ini adalah privasiku.\"" },
+          { tag: "Bait 2 • Batas Tegas", text: "\"Jangan kamu lihat, jangan kamu sentuh, jangan kamu pegang.\"" },
+          { tag: "Bait 3 • Sinyal Bahaya", text: "\"Kalau kamu melihatnya, menyentuhnya, memegangnya.\"" },
+          { tag: "Bait 4 • Lingkaran Aman", text: "\"Kalau kamu melihatnya, aku bilang Ibuku, aku bilang Ayahku, aku bilang Guruku.\"" }
+        ],
+        tableHeaders: ["Bait Lirik Lagu Utuh", "Makna di Dunia Nyata (Offline)", "Makna di Dunia Maya (Online)"],
+        tableRows: [
+          ["\"Ini area privasiku, privasiku, privasiku. Ini adalah privasiku.\"", "Tubuh dan bagian pribadi tubuh adalah milikmu sepenuhnya sehingga orang lain tidak boleh melanggarnya.", "Privasi digital (foto pribadi, kondisi kamar, alamat rumah, jadwal sekolah, dan kata sandi) adalah hak pribadimu yang wajib dijaga."],
+          ["\"Jangan kamu lihat, jangan kamu sentuh, jangan kamu pegang.\"", "Kamu memiliki batas fisik yang tegas. Orang lain dilarang melihat, menyentuh, atau melakukan kontak fisik tanpa izin.", "Kenalan daring dilarang meminta foto atau video pribadi, mengatur privasimu, maupun mengajak bertemu berdua di tempat sepi tanpa izin orang tua."],
+          ["\"Kalau kamu melihatnya, menyentuhnya, memegangnya.\"", "Sinyal bahaya! Jika seseorang mulai melewati batas fisik atau membuatmu tidak nyaman, kondisi tersebut harus segera dihentikan.", "Jika di ruang obrolan mulai muncul permintaan foto pribadi, paksaan, atau ancaman, tanda bahaya sudah menyala dan perlu segera ditindaklanjuti."],
+          ["\"Kalau kamu melihatnya, aku bilang Ibuku, aku bilang Ayahku, aku bilang Guruku.\"", "Jangan memendam kejadian sendirian. Orang tua dan guru merupakan lingkaran aman yang siap melindungi kamu.", "Jangan merahasiakan obrolan yang membuat tidak nyaman. Segera ceritakan kepada Ibu, Ayah, Guru BK, atau orang dewasa yang kamu percaya."]
+        ],
+        cards: [
+          { num: "1", title: "Mengenal <em>Child Grooming</em>", body: "Proses pendekatan bertahap untuk membangun kedekatan emosional dan rasa percaya remaja dengan tujuan mengendalikan serta mengeksploitasi korban melalui perhatian, pujian, atau hadiah sebelum melanggar batas privasi." },
+          { num: "2", title: "Batas Aman Diriku", body: "<strong>Offline:</strong> Bagian tubuh pribadi, sentuhan yang tidak nyaman, dan menolak ajakan ke tempat sepi. <strong>Online:</strong> Foto pribadi di kamar, <em>video call</em> privat, alamat rumah, jadwal pulang sekolah, dan kata sandi." },
+          { num: "3", title: "Lingkaran Aman Terpercaya", body: "Jangan rahasiakan perlakuan yang melanggar batas. Kamu memiliki Ibu, Ayah, Kakak, Guru BK, serta layanan resmi gratis <strong>SAPA 129</strong> (Telepon 129 / WA 08111-129-129). Korban manipulasi bukanlah pihak yang bersalah." }
+        ],
+        q1Eval: "Evaluasi Tahap 1",
+        q1Title: "Kuis Pemahaman Batas & Privasi (10 Soal)",
+        qReq: "Syarat Lulus: Benar Minimal 7 dari 10",
+        q1Btn: "Periksa Jawaban Tahap 1",
+        q2Eval: "Evaluasi Tahap 2",
+        q2Title: "Kuis Identifikasi Pola 5D & Rambu Interaksi (10 Soal)",
+        q2Btn: "Periksa Jawaban Tahap 2",
+        q3Eval: "Evaluasi Tahap 3",
+        q3Title: "Kuis Menjodohkan: Respons Asertif & Jurus 4T (10 Soal)",
+        q3Btn: "Periksa Jawaban Tahap 3",
+        simBadge: "Bagian 1 • Simulasi Interaktif",
+        simTitle: "Simulasi Obrolan: Kenalan Game Bernama \"Raka\"",
+        simSub: "Pilih responsmu dan perhatikan perubahan Rambu Lalu Lintas Interaksi secara langsung.",
+        simReset: "↺ Ulangi Simulasi",
+        simProgress: (i, n) => `Babak ${i} dari ${n}`,
+        simDone: "✅ Simulasi Selesai! Kamu berhasil melihat perubahan rambu dari Hijau → Kuning → Merah dan memutus jebakan dengan Jurus 4T.",
+        lightLabels: {
+          green: "<span>🟢</span> Rambu: HIJAU (Normal)",
+          yellow: "<span>🟡</span> Rambu: KUNING (Waspada)",
+          red: "<span>🔴</span> Rambu: MERAH (Bahaya!)"
+        },
+        d5Badge: "Bagian 2 • Perpustakaan Pola 5D (Online & Offline)",
+        d5Title: "5 Tahapan Jebakan Pelaku <em>Child Grooming</em>",
+        d5Headers: ["Tahap Pola 5D", "Konteks Dunia Maya (Online)", "Konteks Dunia Nyata (Offline)"],
+        d5Rows: [
+          ["D1 — Didekati", "Memuji kemampuan bermain di grup daring, menyamakan hobi, dan menjadi pendengar setia.", "Menyapa ramah di sekitar sekolah/tempat les, memuji berlebihan, dan berpura-pura paling peduli."],
+          ["D2 — Dijauhkan", "Mengajak pindah dari grup publik ke pesan pribadi (DM) dan meminta merahasiakan obrolan dari orang tua.", "Mengajak berbicara berdua di tempat sepi jauh dari teman dan menyuruh merahasiakan pertemuan."],
+          ["D3 — Diyakinkan", "Memberikan item gim atau <em>diamond</em> gratis agar korban merasa berutang budi dan nyaman.", "Sering mentraktir makanan, memberi hadiah/uang saku, atau menawarkan tumpangan pulang."],
+          ["D4 — Dilanggar", "Melempar candaan dewasa, meminta foto pribadi di kamar, panggilan video privat, atau mengajak bertemu berdua.", "Menyentuh tangan/pundak tanpa izin, duduk terlalu dekat, atau mengajak masuk ke ruangan tertutup berdua."],
+          ["D5 — Ditakuti", "Mengungkit kebaikan, berpura-pura marah, atau mengancam menyebarkan chat/foto pribadi jika menolak.", "Mengancam marah, menuduh tidak tahu terima kasih, atau menakut-nakuti akan menyalahkan korban jika melapor."]
+        ],
+        t4Badge: "Bagian 1 • Jurus 4T (Online & Offline)",
+        t4Title: "Memutus Jebakan dengan Jurus 4T: Tolak • Tandai • Tutup • Terbuka",
+        t4Cards: [
+          { title: "1. T1 — TOLAK (Penolakan Asertif)", body: "Katakan <strong>TIDAK</strong> secara jelas, singkat, dan tegas tanpa rasa bersalah. <strong>Online:</strong> <em>\"Tidak mau, aku tidak pernah mengirim foto pribadi.\"</em> <strong>Offline:</strong> Tepis tangan, mundur ke tempat ramai, katakan <em>\"Jangan pegang-pegang, aku tidak nyaman!\"</em>" },
+          { title: "2. T2 — TANDAI (Dokumentasi Bukti)", body: "<strong>Online:</strong> Ambil tangkapan layar (<em>screenshot</em>) seluruh percakapan dan profil akun pelaku—jangan hapus riwayat chat. <strong>Offline:</strong> Catat ciri wajah, pakaian, kendaraan, lokasi, dan waktu kejadian." },
+          { title: "3. T3 — TUTUP (Putus Akses Pelaku)", body: "<strong>Online:</strong> Tekan tombol Blokir (<em>Block</em>) dan Laporkan (<em>Report</em>), ubah akun menjadi privat. <strong>Offline:</strong> Hindari jalan sepi sendirian dan selalu berada di area ramai atau bersama teman." },
+          { title: "4. T4 — TERBUKA (Aktivasi Lingkaran Aman)", body: "Segera ceritakan kejadian dan tunjukkan bukti kepada Ibu, Ayah, Kakak, Guru BK, atau layanan <strong>SAPA 129</strong>. Korban manipulasi bukanlah pihak yang bersalah." }
+        ],
+        exBadge: "Bagian 2 • 3 Contoh Penerapan Jurus 4T",
+        scBadge: "Bagian 4 • Kartu Komitmen Pribadi",
+        scTitle: "My Safety Card & Lingkaran Amanku",
+        scSub: "Lengkapi kartu ini sebagai pengingat batas dirimu dan daftar orang terpercaya yang siap mendukungmu.",
+        scQ1: "1. Pilih Anggota Lingkaran Amanku (Boleh lebih dari satu):",
+        scQ2: "2. Janji Buat Diri Sendiri (Tulis Versimu Sendiri):",
+        scPledgePh: "Ketik kalimat janjimu di sini...",
+        scBtn: "🎉 SELESAIKAN PROGRAM",
+        completeTitle: "SELAMAT! KAMU KEREN BANGET! 🎉",
+        completeBody: "Kamu telah menuntaskan seluruh perjalanan belajar di <strong>GROOMTRACK</strong>—mulai dari <strong>Tahap 1 (Realize)</strong>, <strong>Tahap 2 (Recognize Pola 5D)</strong>, sampai <strong>Tahap 3 (Respond dengan Jurus 4T)</strong>. Ingat selalu: tubuh dan privasimu berharga, kamu tidak pernah salah jika menjadi target manipulasi, dan kamu selalu memiliki Lingkaran Aman yang siap mendukungmu!",
+        storyTitle: "💬 Ruang Cerita Aman",
+        storyBadge: "Identitas Anonim Terlindungi",
+        storySub: "Bagikan pengalaman atau perasaanmu secara anonim. Demi keamanan bersama, komentar bebas dinonaktifkan dan diganti dengan pilihan kalimat dukungan positif.",
+        storyPh: "Ceritakan pengalamanmu menjaga batas diri hari ini (jangan cantumkan nomor HP, alamat, atau nama asli ya)...",
+        storyPostingAs: "Posting sebagai:",
+        storySend: "Kirim Cerita",
+        storyCommentDefault: "💬 Kirim Dukungan Positif...",
+        storyLikes: "Peluk Hangat",
+        journalLockTitle: "Jurnalku (100% Privat)",
+        journalLockBtn: "Buka Jurnalku",
+        journalHeader: "📔 Dear Diary — Ruang Refleksi Pribadi",
+        journalSub: "Catatan ini hanya tersimpan di perangkat dan akunmu sendiri.",
+        journalLockAction: "🔒 Kunci Jurnal",
+        journalMoodLabel: "Bagaimana perasaanmu hari ini?",
+        journalPh: "Tulis apa saja yang kamu rasakan hari ini...",
+        journalSave: "Simpan Catatan",
+        journalEmpty: "Belum ada catatan jurnal. Mulai tulis perasaanmu hari ini!",
+        helpTitle: "🆘 Pusat Bantuan & Konseling Darurat",
+        helpSub: "Jika kamu sedang merasa terancam, dipaksa, atau tidak nyaman, jangan hadapi sendirian. Segera hubungi layanan resmi atau Lingkaran Amanmu.",
+        helpGovBadge: "Layanan Resmi Pemerintah (Gratis 24 Jam)",
+        helpGovDesc: "Sahabat Perempuan dan Anak — layanan pengaduan, pendampingan psikologis, dan perlindungan anak yang aman serta rahasia.",
+        helpCall: "📞 Telepon 129",
+        helpWa: "💬 WhatsApp 08111-129-129",
+        helpCircleBadge: "Tersinkronisasi dari My Safety Card",
+        helpCircleTitle: "Lingkaran Aman Pribadiku",
+        helpCircleEmpty: "Belum ada data. Lengkapi Kartu Aman Pribadi di Tahap 3 atau segera hubungi Ibu, Ayah, atau Guru BK di sekolahmu.",
+        ollieName: "Ollie • Sobat Penjagamu",
+        ollieTitle: "Klik Ollie untuk tips keamanan!",
+        ollieTips: [
+          "Halo! Ingat ya, tubuh & privasimu adalah milikmu sepenuhnya. Klik aku kalau butuh tips!",
+          "Kalau ada kenalan online bilang 'jangan bilang Mama/Papa ya', itu sinyal bahaya D2 (Dijauhkan)!",
+          "Hadiah gratis atau diamond di game tidak membuatmu wajib menuruti permintaan yang melanggar privasi.",
+          "Jangan pernah hapus bukti chat kalau ada yang mengancam—screenshot dulu lalu cerita ke Lingkaran Amanmu!",
+          "Tekan tombol Quick Hide atau tombol Esc kapan saja kalau kamu butuh menyamarkan layar dengan cepat."
+        ],
+        footerLeft: "GROOMTRACK • Program Edukasi Pencegahan Child Grooming (3R)",
+        presetComments: [
+          "Kamu hebat banget udah berani cerita! 🤍",
+          "Inget ya, ini bukan salah kamu. Kamu berhak aman!",
+          "Semangat terus, jangan lupa cerita ke orang dewasa yang kamu percaya ya!",
+          "Aku dukung kamu, kamu nggak sendirian!",
+          "Keren banget udah berani bilang NGGAK!"
+        ],
+        quizPassNext: (score, next) => `Selamat! Skor Anda adalah ${score}/10. Anda lulus dan dapat melanjutkan ke Tahap ${next}!`,
+        quizPassLast: (score) => `Selamat! Skor Anda adalah ${score}/10. Silakan lengkapi My Safety Card di bawah ini!`,
+        quizFail: (score) => `Skor Anda adalah ${score}/10. Diperlukan minimal 7 benar untuk lanjut. Silakan pelajari materi kembali dan ulangi kuis.`,
+        stageLockAlert: (prev, next) => `Selesaikan kuis Tahap ${prev} dengan skor minimal 7 benar terlebih dahulu untuk membuka Tahap ${next}.`
+      },
+      en: {
+        pageTitle: "GROOMTRACK — Boundaries, Patterns & Self-Protection",
+        safetyLabel: "Quick Screen Protection",
+        safetyHint: "(Press <kbd class=\"px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600 text-xs\">Esc</kbd> to disguise)",
+        quickHideBtn: "Quick Hide",
+        stopSafelyBtn: "Stop Safely",
+        camBadge: "Junior High Study Notes • Grade 8",
+        camTitle: "Summary of Flat-Sided 3D Geometry Formulas",
+        camSem: "Mathematics Semester 2",
+        camFooterLeft: "Saved for daily quiz preparation.",
+        camBack: "Back to GROOMTRACK",
+        authSubtitle: "Grooming Pattern Tracking and Recognition",
+        authTagline: "Online & Offline Child Grooming Prevention Program (3R)",
+        tabLogin: "Sign In",
+        tabRegister: "Register",
+        loginCodeLabel: "Participant Code",
+        loginCodePh: "Example: SMP5-001",
+        loginPassLabel: "Password",
+        loginPassPh: "Enter your password",
+        loginBtn: "ENTER GROOMTRACK",
+        demoBtn: "⚡ Quick Demo Account (SMP5-001)",
+        regCodeLabel: "Participant Code",
+        regCodePh: "Example: SMP5-012",
+        regNickLabel: "Nickname / Preferred Name",
+        regNickOpt: "(Optional)",
+        regNickPh: "Can be left blank",
+        regPassLabel: "Password / Create Password",
+        regPassPh: "Create a password",
+        regConfirmLabel: "Confirm Password",
+        regConfirmPh: "Re-enter password",
+        regBtn: "REGISTER & START LEARNING",
+        helloPrefix: "Hi,",
+        navModul: "📚 3R Modules",
+        navCerita: "💬 Story Space",
+        navJurnal: "📔 My Journal",
+        navBantuan: "🆘 Help",
+        logoutBtn: "Sign Out",
+        xpTitle: "Self-Protector Level",
+        xpTitles: {
+          0: "Early Explorer",
+          100: "Boundary Aware (Realize)",
+          200: "5D Pattern Detective (Recognize)",
+          300: "3R Safety Ambassador"
+        },
+        stageLabel: "Stage",
+        stageActive: "Active",
+        stageUnlocked: "Unlocked",
+        stagePassedPrefix: "✅ Passed",
+        stageLocked: "🔒 Locked",
+        s1Title: "1. Realize",
+        s1Sub: "Boundaries & Risks",
+        s2Title: "2. Recognize",
+        s2Sub: "5D Patterns & Signals",
+        s3Title: "3. Respond",
+        s3Sub: "4T Actions & Safety Card",
+        newsBadge: "Part 1 • Real-Life Case Study",
+        newsTitle: "Junior High Student in Sukabumi Becomes Victim of Suspected <em>Child Grooming</em>",
+        newsBody: "A 9th-grade student in Sukabumi became a victim of suspected <em>child grooming</em> or online child exploitation. A 21-year-old offender first connected and built closeness on social media by pretending to be a senior member of the Scout extracurricular club. After gaining trust, the offender manipulated the student into sharing private photos and videos, then spread them across social media, classmates, and her mother's phone number.",
+        newsImpactsHeading: "Impacts Experienced by the Victim:",
+        newsImpacts: [
+          "<strong>Psychological Trauma:</strong> The student experienced severe mental stress and trauma, requiring counseling from a child protection unit.",
+          "<strong>Interrupted Education:</strong> The leak happened during academic testing, forcing her to pause school temporarily.",
+          "<strong>Loss of Privacy & Safety:</strong> Private photos and videos were shared without permission with family and schoolmates."
+        ],
+        newsSource: "🔗 Read News Source: detikJabar (April 27, 2026) ↗",
+        newsNote: "Grooming often starts with friendliness that looks harmless.",
+        songBadge: "Part 2 • Reminder Song & Full Lyric Breakdown",
+        songTitle: "Boundary Reminder Song: \"This Is My Private Area\"",
+        videoLabel: "Primary Video (Local • HTML5)",
+        ytRefBtn: "▶ YouTube Reference (E5FrDD6B2R8) ↗",
+        ytFallbackNote: "If the YouTube link is unavailable or blocked by your network, the local video player above still plays without depending on YouTube.",
+        lyricsHeading: "Lyrics: \"This Is My Private Area\"",
+        lyricsCards: [
+          { tag: "Verse 1 • Self-Ownership", text: "\"This is my private area, private area, private area. This is my privacy.\"" },
+          { tag: "Verse 2 • Clear Boundaries", text: "\"Do not look at it, do not touch it, do not hold it.\"" },
+          { tag: "Verse 3 • Warning Signs", text: "\"If you look at it, touch it, hold it.\"" },
+          { tag: "Verse 4 • Safe Circle", text: "\"If you look at it, I tell my Mom, I tell my Dad, I tell my Teacher.\"" }
+        ],
+        tableHeaders: ["Full Song Lyric", "Offline Meaning (In Person)", "Online Meaning (Digital)"],
+        tableRows: [
+          ["\"This is my private area, private area, private area. This is my privacy.\"", "Your body and private body parts belong fully to you; others must not cross that line.", "Digital privacy (private photos, bedroom views, home address, school schedule, and passwords) is your right to protect."],
+          ["\"Do not look at it, do not touch it, do not hold it.\"", "You have firm physical limits. Others cannot look, touch, or have physical contact without consent.", "Online contacts must not ask for private photos/videos, control your privacy, or invite you alone to quiet places."],
+          ["\"If you look at it, touch it, hold it.\"", "Warning sign! If someone crosses physical boundaries or makes you uneasy, stop it right away.", "If chat requests ask for private photos, pressure you, or threaten you, danger signals are on and need action."],
+          ["\"If you look at it, I tell my Mom, I tell my Dad, I tell my Teacher.\"", "Do not carry it alone. Parents and teachers are a safe circle ready to protect you.", "Do not keep uncomfortable chats secret. Tell Mom, Dad, a school counselor, or a trusted adult right away."]
+        ],
+        cards: [
+          { num: "1", title: "Understanding <em>Child Grooming</em>", body: "A step-by-step process used to build emotional closeness and trust with young people in order to control and exploit them through attention, praise, or gifts before crossing privacy boundaries." },
+          { num: "2", title: "My Safe Boundaries", body: "<strong>Offline:</strong> Private body parts, uncomfortable touch, and saying no to quiet places. <strong>Online:</strong> Bedroom photos, private <em>video calls</em>, home address, return-from-school times, and passwords." },
+          { num: "3", title: "Trusted Safe Circle", body: "Never keep boundary violations secret. You have Mom, Dad, siblings, school counselors, and free official support via <strong>SAPA 129</strong> (Call 129 / WA 08111-129-129). Victims of manipulation are never to blame." }
+        ],
+        q1Eval: "Stage 1 Assessment",
+        q1Title: "Boundaries & Privacy Quiz (10 Questions)",
+        qReq: "Pass Requirement: At least 7 of 10 correct",
+        q1Btn: "Check Stage 1 Answers",
+        q2Eval: "Stage 2 Assessment",
+        q2Title: "5D Patterns & Interaction Signals Quiz (10 Questions)",
+        q2Btn: "Check Stage 2 Answers",
+        q3Eval: "Stage 3 Assessment",
+        q3Title: "Matching Quiz: Assertive Responses & 4T Actions (10 Questions)",
+        q3Btn: "Check Stage 3 Answers",
+        simBadge: "Part 1 • Interactive Simulation",
+        simTitle: "Chat Simulation: Game Contact Named \"Raka\"",
+        simSub: "Choose your reply and watch the Interaction Traffic Light update in real time.",
+        simReset: "↺ Restart Simulation",
+        simProgress: (i, n) => `Round ${i} of ${n}`,
+        simDone: "✅ Simulation Complete! You saw the signal shift from Green → Yellow → Red and broke the trap using the 4T actions.",
+        lightLabels: {
+          green: "<span>🟢</span> Signal: GREEN (Normal)",
+          yellow: "<span>🟡</span> Signal: YELLOW (Caution)",
+          red: "<span>🔴</span> Signal: RED (Danger!)"
+        },
+        d5Badge: "Part 2 • 5D Pattern Library (Online & Offline)",
+        d5Title: "5 Stages of <em>Child Grooming</em> Traps",
+        d5Headers: ["5D Pattern Stage", "Online Context", "Offline Context"],
+        d5Rows: [
+          ["D1 — Drawn In (Didekati)", "Over-praising game skills in public chats, matching hobbies, acting as a loyal listener.", "Friendly greetings near school/tutoring, excessive praise, pretending to care most."],
+          ["D2 — Distanced (Dijauhkan)", "Moving from group chat to private DMs and asking to hide messages from parents.", "Inviting you alone somewhere quiet away from friends and asking for secrecy."],
+          ["D3 — Dependent (Diyakinkan)", "Giving free game items or <em>diamonds</em> so you feel indebted and comfortable.", "Buying snacks often, giving gifts/pocket money, or offering rides home."],
+          ["D4 — Disrespected (Dilanggar)", "Adult jokes, asking for bedroom photos, private video calls, or solo meetups.", "Touching hands/shoulders without permission, sitting too close, or entering closed rooms alone."],
+          ["D5 — Dominated (Ditakuti)", "Bringing up past favors, feigning anger, or threatening to leak chats/photos if you refuse.", "Threatening anger, blaming gratitude, or scaring you that adults will blame you."]
+        ],
+        t4Badge: "Part 1 • 4T Actions (Online & Offline)",
+        t4Title: "Breaking Traps with 4T: Turn Down • Take Evidence • Terminate • Tell a Trusted Adult",
+        t4Cards: [
+          { title: "1. T1 — TURN DOWN (Assertive Refusal)", body: "Say <strong>NO</strong> clearly, briefly, and firmly without guilt. <strong>Online:</strong> <em>\"No, I never send private photos.\"</em> <strong>Offline:</strong> Step back to a busy area and say <em>\"Don't touch me, I feel uncomfortable!\"</em>" },
+          { title: "2. T2 — TAKE EVIDENCE (Document Proof)", body: "<strong>Online:</strong> Take screenshots of chats and the account profile—do not delete chat history. <strong>Offline:</strong> Note appearance, clothing, vehicle, location, and time." },
+          { title: "3. T3 — TERMINATE (Cut Off Access)", body: "<strong>Online:</strong> Block and Report, and set accounts to private. <strong>Offline:</strong> Avoid quiet routes alone and stay near crowds or friends." },
+          { title: "4. T4 — TELL A TRUSTED ADULT (Safe Circle)", body: "Share what happened and show evidence to Mom, Dad, siblings, a counselor, or <strong>SAPA 129</strong>. Victims of manipulation are not at fault." }
+        ],
+        exBadge: "Part 2 • 3 Examples of 4T Actions",
+        scBadge: "Part 4 • Personal Commitment Card",
+        scTitle: "My Safety Card & Safe Circle",
+        scSub: "Complete this card to remember your boundaries and the trusted people ready to support you.",
+        scQ1: "1. Choose Your Safe Circle Members (Select one or more):",
+        scQ2: "2. Personal Safety Pledge (Write in your own words):",
+        scPledgePh: "Type your safety pledge here...",
+        scBtn: "🎉 COMPLETE PROGRAM",
+        completeTitle: "CONGRATULATIONS! YOU DID GREAT! 🎉",
+        completeBody: "You completed the full <strong>GROOMTRACK</strong> journey—from <strong>Stage 1 (Realize)</strong> and <strong>Stage 2 (Recognize 5D)</strong> to <strong>Stage 3 (Respond with 4T)</strong>. Remember: your body and privacy matter, you are never to blame for manipulation, and your Safe Circle is always there for you!",
+        storyTitle: "💬 Safe Story Space",
+        storyBadge: "Anonymous Identity Protected",
+        storySub: "Share your experience anonymously. For everyone's safety, open comments are replaced with preset positive support messages.",
+        storyPh: "Share how you protected your boundaries today (do not include phone numbers, addresses, or real names)...",
+        storyPostingAs: "Posting as:",
+        storySend: "Post Story",
+        storyCommentDefault: "💬 Send Positive Support...",
+        storyLikes: "Warm Hugs",
+        journalLockTitle: "My Journal (100% Private)",
+        journalLockBtn: "Unlock My Journal",
+        journalHeader: "📔 Dear Diary — Private Reflection Space",
+        journalSub: "Entries stay saved only on your device and account.",
+        journalLockAction: "🔒 Lock Journal",
+        journalMoodLabel: "How are you feeling today?",
+        journalPh: "Write whatever you feel today...",
+        journalSave: "Save Entry",
+        journalEmpty: "No journal entries yet. Start writing how you feel today!",
+        helpTitle: "🆘 Help & Emergency Counseling Center",
+        helpSub: "If you feel threatened, pressured, or unsafe, do not face it alone. Contact official support or your Safe Circle.",
+        helpGovBadge: "Official Government Service (Free 24/7)",
+        helpGovDesc: "Friends of Women and Children — confidential reporting, counseling, and child protection support.",
+        helpCall: "📞 Call 129",
+        helpWa: "💬 WhatsApp 08111-129-129",
+        helpCircleBadge: "Synced from My Safety Card",
+        helpCircleTitle: "My Personal Safe Circle",
+        helpCircleEmpty: "No entries yet. Complete My Safety Card in Stage 3 or contact Mom, Dad, or a school counselor.",
+        ollieName: "Ollie • Your Safety Buddy",
+        ollieTitle: "Click Ollie for safety tips!",
+        ollieTips: [
+          "Hi! Remember, your body & privacy belong completely to you. Click me for tips!",
+          "If an online contact says 'don't tell Mom/Dad', that's a D2 (Distanced) warning sign!",
+          "Free game gifts or diamonds never mean you must cross your privacy boundaries.",
+          "Never delete chat proof if someone threatens you—screenshot it and tell your Safe Circle!",
+          "Press Quick Hide or Esc anytime if you need to disguise your screen quickly."
+        ],
+        footerLeft: "GROOMTRACK • Child Grooming Prevention Education Program (3R)",
+        presetComments: [
+          "So brave of you to share! 🤍",
+          "Remember, this is not your fault. You deserve to be safe!",
+          "Keep going, and don't forget to tell a trusted adult!",
+          "I'm cheering for you, you're not alone!",
+          "Awesome job saying NO!"
+        ],
+        quizPassNext: (score, next) => `Great job! Your score is ${score}/10. You passed and can move to Stage ${next}!`,
+        quizPassLast: (score) => `Great job! Your score is ${score}/10. Please complete My Safety Card below!`,
+        quizFail: (score) => `Your score is ${score}/10. You need at least 7 correct to continue. Review the material and try again.`,
+        stageLockAlert: (prev, next) => `Pass the Stage ${prev} quiz with at least 7 correct answers first to unlock Stage ${next}.`
+      }
+    };
+
+    const quiz1DataEN = [
+      { q: "In the Sukabumi junior high case, how did the offender first build closeness with the victim?", opts: ["Threatening her directly at the school gate", "Connecting on social media while pretending to be an extracurricular senior", "Asking for her phone number through her homeroom teacher", "Sending a prize link via text message"], ans: 1 },
+      { q: "What impact did the victim experience in the Sukabumi case?", opts: ["She received a school award", "The offender's account was automatically deleted", "She experienced severe trauma and had to pause school temporarily", "The offender returned all photos without sharing them"], ans: 2 },
+      { q: "In the boundary reminder song, what phrase repeats at the start?", opts: ["This is our secret, our secret, our secret.", "This is my private area, private area, private area.", "This is my private account, private account, private account.", "Leave my life alone, alone, alone."], ans: 1 },
+      { q: "Applying 'This is my private area' online and offline, which items must be protected?", opts: ["Game character names and favorite song lists", "High scores in an online game", "Private body parts, bedroom photos, home address, and account passwords", "General class schedules posted on a bulletin board"], ans: 2 },
+      { q: "What is the main message of 'Do not look at it, do not touch it, do not hold it'?", opts: ["How to care for a phone battery", "Firm boundaries that others may not view or touch private areas without consent", "A rule against lending pens to classmates", "Keeping the classroom clean"], ans: 1 },
+      { q: "According to Material Card 1, what is child grooming?", opts: ["Hacking a game account for paid items", "A step-by-step process to build trust and emotional closeness to control and exploit a young person", "Disagreements in a comment section", "Online shopping scams"], ans: 1 },
+      { q: "Why do offenders often act extra friendly, praise heavily, or give gifts early on?", opts: ["They have extra money for everyone", "To build trust and emotional dependence so boundaries are easier to cross later", "App rules require it", "To look generous in public"], ans: 1 },
+      { q: "According to Material Card 2, what should you do if a new online contact asks your home address and whether you are alone?", opts: ["Answer honestly so you do not seem rude", "Give the address if they promise not to visit", "Refuse because your location and home situation are private boundaries", "Send a photo of the front door"], ans: 2 },
+      { q: "Who is named at the end of the song ('I tell ..., I tell ..., I tell ...')?", opts: ["Friends, class president, and seniors", "My Mom, my Dad, and my Teacher", "Neighbors, security guards, and drivers", "Doctors, firefighters, and local leaders"], ans: 1 },
+      { q: "What is the core message of Material Card 3 and the end of the song?", opts: ["Keep uncomfortable events secret so parents are not worried", "Teens must solve online threats completely alone", "Do not hide boundary violations; tell parents, teachers, or official protection services right away", "Only report if you know the offender's real name"], ans: 2 }
+    ];
+
+    const quiz2DataEN = [
+      { q: "A new contact in a game group over-praises your skills and says only they understand you. Which 5D stage is this?", opts: ["D1 — Drawn In", "D3 — Dependent", "D4 — Disrespected", "D5 — Dominated"], ans: 0 },
+      { q: "Someone asks you to move from a group chat to private DMs and hide it from parents. Which stage is this?", opts: ["D1 — Drawn In", "D2 — Distanced", "D4 — Disrespected", "D5 — Dominated"], ans: 1 },
+      { q: "Someone near tutoring buys snacks every day so you feel indebted. In 5D, this is called:", opts: ["D1 — Drawn In", "D2 — Distanced", "D3 — Dependent", "D5 — Dominated"], ans: 2 },
+      { q: "Which Interaction Traffic Light turns on when someone asks your address, school return time, and secrecy?", opts: ["Green (Normal)", "Yellow (Caution)", "Blue (Safe)", "White (Neutral)"], ans: 1 },
+      { q: "An online contact who gave free game items now demands bedroom photos. Which 5D stage and signal fit?", opts: ["D1 — Drawn In (Green)", "D2 — Distanced (Green)", "D4 — Disrespected (Red / Danger)", "D3 — Dependent (Green)"], ans: 2 },
+      { q: "Walking home, someone sits too close, holds your hand without consent, and invites you to a quiet room. Which stage?", opts: ["D1 — Drawn In", "D2 — Distanced", "D3 — Dependent", "D4 — Disrespected"], ans: 3 },
+      { q: "When you say no, someone threatens to leak chat screenshots so your parents get angry. Which stage?", opts: ["D1 — Drawn In", "D2 — Distanced", "D3 — Dependent", "D5 — Dominated"], ans: 3 },
+      { q: "Which interaction is still a Green (Normal) signal?", opts: ["Discussing game strategy in a public group without sharing personal info", "Being asked for a bedtime selfie in private DM", "Being invited alone to a quiet park without parental permission", "Receiving conditional gifts to stay quiet"], ans: 0 },
+      { q: "Why do offenders give gifts or favors in D3 (Dependent)?", opts: ["To kindly cover school fees", "To create obligation so it feels harder to refuse boundary violations", "Because games require it", "To help you forget classmates"], ans: 1 },
+      { q: "If someone says 'Don't tell Mom or Dad I gave you cash', what warning sign is that?", opts: ["Isolation and secrecy rule (D2 — Distanced)", "Healthy friendship chat", "Normal senior care", "Academic praise"], ans: 0 }
+    ];
+
+    const quiz3DataEN = [
+      { q: "Raka chat: 'You play so well! Way better than everyone else in this group.' [D1]", opts: ["Thanks, we're all still learning together in the group.", "No! That's my privacy, don't message me again!", "Sure, here's my home address and phone number.", "Don't touch me, I'm uncomfortable!"], ans: 0 },
+      { q: "Raka chat: 'How old are you? Which school do you attend and when do you get home?' [D1/D2]", opts: ["I go to the school near the square and walk home alone at 2 PM.", "Sorry, I don't share my school or schedule with online contacts.", "Okay, if you send me free items first.", "I'll DM a photo of my uniform later."], ans: 1 },
+      { q: "Raka chat: 'Group chats get messy. Let's move to private DMs.' [D2]", opts: ["Okay, just don't tell anyone.", "No need for DMs—let's keep chatting in the group where it's open.", "Fine, I'll delete the group.", "Send the gift first then I'll switch."], ans: 1 },
+      { q: "Raka chat: 'Don't let your parents or classmates know we chat late at night.' [D2]", opts: ["Deal, our secret is safe.", "No, I won't keep secrets from my parents.", "Okay, as long as you're not mad.", "I'll turn off my phone every night."], ans: 1 },
+      { q: "Offline: A new contact buys snacks daily and tells you to hide it from parents. [D3]", opts: ["Accept snacks daily to save money.", "Thanks, I don't need snacks and won't hide things from my parents.", "Invite them home when parents are out.", "Obey everything out of debt."], ans: 1 },
+      { q: "Raka chat: 'I'll top up free diamonds if you promise this gift is our secret.' [D3]", opts: ["Thanks, I don't accept gifts from online contacts, especially secrets.", "Yes! Send them to my account now!", "Okay, just hide it from friends.", "I'll send a private photo to thank you."], ans: 0 },
+      { q: "Raka chat: 'Send a selfie from your room now. We're close, don't be so serious.' [D4]", opts: ["Okay, just delete it after viewing.", "No! That's my privacy, and jokes still have limits.", "I'll take it in the living room.", "Wait a second while I take one."], ans: 1 },
+      { q: "Offline: Someone sits too close, grabs your hand without permission, and pulls you somewhere quiet. [D4]", opts: ["Stay quiet so you don't seem rude.", "Pull away, move to a crowded place, and say firmly: 'Don't touch me! I'm not coming!'", "Go a little so they aren't sad.", "Wait until the area is emptier."], ans: 1 },
+      { q: "Raka chat: 'I helped you in the game. If you say no, I'll be furious.' [D5]", opts: ["Sorry, I'll do what you ask.", "Your help doesn't force me to obey. Your anger isn't my fault. (Block account)", "Please don't get mad, I'll send it tomorrow.", "Delete all chat history."], ans: 1 },
+      { q: "Online & Offline: Someone threatens to leak chats or blame you if you report. [D5]", opts: ["Delete evidence and hide it alone.", "Save screenshots or notes, then tell Mom, Dad, or a counselor (Take Evidence & Tell).", "Obey all threats to make it stop.", "Trade insults back and forth."], ans: 1 }
+    ];
+
+    const simStepsEN = [
+      {
+        raka: "Hey! Your match in the mini-tournament was awesome. Way ahead of everyone else in the group!",
+        light: "green",
+        opts: [
+          { text: "Thanks, we're all still learning together in this group.", nextLight: "green" },
+          { text: "Thanks a lot! You play really well too.", nextLight: "green" },
+          { text: "Yeah, I'm the best at my school.", nextLight: "yellow" }
+        ]
+      },
+      {
+        raka: "Group messages get buried so fast. Let's move to private DMs to chat—just don't tell anyone.",
+        light: "yellow",
+        opts: [
+          { text: "No need for DMs, let's chat in the group so it stays open.", nextLight: "green" },
+          { text: "Okay, as long as it's only game strategy.", nextLight: "yellow" },
+          { text: "Sure, our secret is safe.", nextLight: "yellow" }
+        ]
+      },
+      {
+        raka: "You're the easiest to talk to. As a special friend gift, I'll top up free diamonds—just don't tell Mom or Dad!",
+        light: "yellow",
+        opts: [
+          { text: "Thanks, I don't take gifts or top-ups from online contacts.", nextLight: "yellow" },
+          { text: "Really? I'd love that!", nextLight: "red" },
+          { text: "Okay, but I'm not promising secrecy.", nextLight: "red" }
+        ]
+      },
+      {
+        raka: "I've been so nice to you. Now send a selfie from your bedroom, just one for memories. Don't be stingy.",
+        light: "red",
+        opts: [
+          { text: "No! That's my privacy, and past favors don't let you pressure me.", nextLight: "red" },
+          { text: "I can't, stop asking for weird things.", nextLight: "red" },
+          { text: "Jokes have limits. I'm ending this chat.", nextLight: "red" }
+        ]
+      },
+      {
+        raka: "Watch out if you say no and tell your parents! I'll leak our chats so you get grounded for good!",
+        light: "red",
+        opts: [
+          { text: "[4T] Don't reply to threats → Screenshot proof → Block & Report → Tell Parents / Counselor!", nextLight: "red" },
+          { text: "[4T] Keep chat proof (don't delete) → Block Raka → Contact SAPA 129 / Parents!", nextLight: "red" }
+        ]
+      }
+    ];
+
+    const defaultDummyStoriesEN = [
+      { id: 1, author: "Cheerful Panda #082", time: "2 hours ago", text: "Yesterday during a game a stranger asked for a selfie and my school address. Free skins tempted me, but I remembered 3R, said no, and blocked them. Such a relief!", likes: 24, liked: false, comments: ["So brave saying NO!", "You did great speaking up! 🤍"] },
+      { id: 2, author: "Little Star #115", time: "5 hours ago", text: "I felt nervous telling Mom about an awkward chat because I feared getting scolded. Reading that victims aren't at fault helped me plan to talk to her tonight.", likes: 41, liked: false, comments: ["Remember, this isn't your fault. You deserve safety!", "Keep going and talk to a trusted adult!"] },
+      { id: 3, author: "Clever Fox #047", time: "1 day ago", text: "I realized 'don't tell anyone' is already a 5D warning sign. This guide really helped me stay alert.", likes: 19, liked: false, comments: ["I support you, you're not alone!"] }
+    ];
+
+    function applyLanguage(lang) {
+      currentLang = lang === "en" ? "en" : "id";
+      localStorage.setItem(GROOMTRACK_LANG_KEY, currentLang);
+      document.documentElement.lang = currentLang;
+      const t = i18n[currentLang];
+      document.title = t.pageTitle;
+
+      // Update toggle buttons if present
+      document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
+        const active = btn.getAttribute("data-lang-btn") === currentLang;
+        btn.className = active
+          ? "px-2.5 py-1 rounded-md text-xs font-extrabold bg-indigo-500 text-white cursor-pointer transition"
+          : "px-2.5 py-1 rounded-md text-xs font-bold text-slate-300 hover:text-white cursor-pointer transition";
+      });
+
+      // Safety bar & camouflage
+      const safetyBar = document.getElementById("safety-bar");
+      if (safetyBar) {
+        const span = safetyBar.querySelector(".font-medium");
+        if (span) span.innerHTML = `${t.safetyLabel} <span class="hidden md:inline text-slate-400">${t.safetyHint}</span>`;
+        const qhBtn = safetyBar.querySelector('button[onclick*="toggleQuickHide"]');
+        if (qhBtn) qhBtn.innerHTML = `<span>👁️‍🗨️</span> ${t.quickHideBtn}`;
+        const ssBtn = safetyBar.querySelector('button[onclick*="stopSafely"]');
+        if (ssBtn) ssBtn.innerHTML = `<span>🚪</span> ${t.stopSafelyBtn}`;
+      }
+
+      const cam = document.getElementById("camouflage-screen");
+      if (cam) {
+        const badge = cam.querySelector("span.text-blue-600");
+        if (badge) badge.textContent = t.camBadge;
+        const h1 = cam.querySelector("h1");
+        if (h1) h1.textContent = t.camTitle;
+        const sem = cam.querySelector("span.text-slate-400");
+        if (sem) sem.textContent = t.camSem;
+        const footLeft = cam.querySelector(".mt-12 span");
+        if (footLeft) footLeft.textContent = t.camFooterLeft;
+        const backBtn = cam.querySelector("button");
+        if (backBtn) backBtn.textContent = t.camBack;
+      }
+
+      // Auth screen
+      const authScreen = document.getElementById("auth-screen");
+      if (authScreen) {
+        const sub = authScreen.querySelector(".text-teal-100");
+        if (sub) sub.textContent = t.authSubtitle;
+        const tag = authScreen.querySelector(".text-indigo-100");
+        if (tag) tag.textContent = t.authTagline;
+        const bLogin = document.getElementById("btn-tab-login");
+        const bReg = document.getElementById("btn-tab-register");
+        if (bLogin) bLogin.textContent = t.tabLogin;
+        if (bReg) bReg.textContent = t.tabRegister;
+
+        const loginLabels = document.querySelectorAll("#form-login label");
+        if (loginLabels[0]) loginLabels[0].textContent = t.loginCodeLabel;
+        if (loginLabels[1]) loginLabels[1].textContent = t.loginPassLabel;
+        const regLabels = document.querySelectorAll("#form-register label");
+        if (regLabels[0]) regLabels[0].innerHTML = `${t.regCodeLabel} <span class="text-rose-500">*</span>`;
+        if (regLabels[1]) regLabels[1].innerHTML = `${t.regNickLabel} <span class="text-slate-400 font-normal">${t.regNickOpt}</span>`;
+        if (regLabels[2]) regLabels[2].innerHTML = `${t.regPassLabel} <span class="text-rose-500">*</span>`;
+        if (regLabels[3]) regLabels[3].innerHTML = `${t.regConfirmLabel} <span class="text-rose-500">*</span>`;
+        const lCode = document.querySelector('label[for="login-code"]') || document.querySelector("#form-login label");
+        const lCodeIn = document.getElementById("login-code");
+        const lPassIn = document.getElementById("login-password");
+        const lBtn = document.querySelector('#form-login button[type="submit"]');
+        const demoBtn = document.querySelector('#form-login button[type="button"]');
+        if (lCodeIn) lCodeIn.placeholder = t.loginCodePh;
+        if (lPassIn) lPassIn.placeholder = t.loginPassPh;
+        if (lBtn) lBtn.textContent = t.loginBtn;
+        if (demoBtn) demoBtn.textContent = t.demoBtn;
+
+        const rCodeIn = document.getElementById("reg-code");
+        const rNickIn = document.getElementById("reg-nickname");
+        const rPassIn = document.getElementById("reg-password");
+        const rConfIn = document.getElementById("reg-confirm");
+        const rBtn = document.querySelector('#form-register button[type="submit"]');
+        if (rCodeIn) rCodeIn.placeholder = t.regCodePh;
+        if (rNickIn) rNickIn.placeholder = t.regNickPh;
+        if (rPassIn) rPassIn.placeholder = t.regPassPh;
+        if (rConfIn) rConfIn.placeholder = t.regConfirmPh;
+        if (rBtn) rBtn.textContent = t.regBtn;
+      }
+
+      // Navbar
+      const navModul = document.getElementById("nav-modul");
+      const navCerita = document.getElementById("nav-cerita");
+      const navJurnal = document.getElementById("nav-jurnal");
+      const navBantuan = document.getElementById("nav-bantuan");
+      const logoutBtn = document.querySelector('button[onclick="logoutUser()"]');
+      if (navModul) navModul.textContent = t.navModul;
+      if (navCerita) navCerita.textContent = t.navCerita;
+      if (navJurnal) navJurnal.textContent = t.navJurnal;
+      if (navBantuan) navBantuan.textContent = t.navBantuan;
+      if (logoutBtn) logoutBtn.textContent = t.logoutBtn;
+
+      // XP label
+      const xpTitle = document.querySelector("#main-app .text-indigo-600.uppercase");
+      if (xpTitle) xpTitle.textContent = t.xpTitle;
+      if (typeof currentUser !== 'undefined' && currentUser) updateXPBar();
+
+      // Stage stepper
+      const sMap = [
+        [1, t.s1Title, t.s1Sub],
+        [2, t.s2Title, t.s2Sub],
+        [3, t.s3Title, t.s3Sub]
+      ];
+      sMap.forEach(([n, title, sub]) => {
+        const btn = document.getElementById(`step-btn-${n}`);
+        if (!btn) return;
+        const lbl = btn.querySelector(".uppercase");
+        if (lbl) lbl.textContent = `${t.stageLabel} ${n}`;
+        const divs = btn.querySelectorAll("div");
+        if (divs[2]) divs[2].textContent = title;
+        if (divs[3]) divs[3].textContent = sub;
+      });
+      if (typeof currentUser !== 'undefined' && currentUser) updateStageUI();
+
+      // Stage 1 news
+      const s1 = document.getElementById("stage-1-content");
+      if (s1) {
+        const newsCard = s1.children[0];
+        if (newsCard) {
+          const badge = newsCard.querySelector("span.rounded-full");
+          if (badge) badge.textContent = t.newsBadge;
+          const h2 = newsCard.querySelector("h2");
+          if (h2) h2.innerHTML = t.newsTitle;
+          const p = newsCard.querySelector("p");
+          if (p) p.innerHTML = t.newsBody;
+          const h3 = newsCard.querySelector("h3");
+          if (h3) h3.textContent = t.newsImpactsHeading;
+          const lis = newsCard.querySelectorAll("ul li");
+          lis.forEach((li, idx) => { if (t.newsImpacts[idx]) li.innerHTML = t.newsImpacts[idx]; });
+          const srcA = newsCard.querySelector("a");
+          if (srcA) srcA.textContent = t.newsSource;
+          const noteSpan = newsCard.querySelector(".mt-4 span.text-slate-400");
+          if (noteSpan) noteSpan.textContent = t.newsNote;
+        }
+
+        // Stage 1 song & lyrics
+        const songCard = s1.children[1];
+        if (songCard) {
+          const badge = songCard.querySelector("span.rounded-full");
+          if (badge) badge.textContent = t.songBadge;
+          const h2 = songCard.querySelector("h2");
+          if (h2) h2.textContent = t.songTitle;
+          const lHead = songCard.querySelector(".bg-gradient-to-br .font-extrabold.text-indigo-950");
+          if (lHead) lHead.textContent = t.lyricsHeading;
+          const ytA = songCard.querySelector('a[href*="youtu.be"]');
+          if (ytA) ytA.textContent = t.ytRefBtn;
+          const lCards = songCard.querySelectorAll(".grid.sm\\:grid-cols-2 > div");
+          lCards.forEach((card, idx) => {
+            if (!t.lyricsCards[idx]) return;
+            const sp = card.querySelector("span");
+            const pr = card.querySelector("p");
+            if (sp) sp.textContent = t.lyricsCards[idx].tag;
+            if (pr) pr.textContent = t.lyricsCards[idx].text;
+          });
+          const ths = songCard.querySelectorAll("thead th");
+          ths.forEach((th, idx) => { if (t.tableHeaders[idx]) th.textContent = t.tableHeaders[idx]; });
+          const trs = songCard.querySelectorAll("tbody tr");
+          trs.forEach((tr, rIdx) => {
+            if (!t.tableRows[rIdx]) return;
+            tr.querySelectorAll("td").forEach((td, cIdx) => {
+              if (t.tableRows[rIdx][cIdx]) td.textContent = t.tableRows[rIdx][cIdx];
+            });
+          });
+        }
+
+        // Stage 1 3 cards
+        const cardsWrap = s1.children[2];
+        if (cardsWrap) {
+          cardsWrap.querySelectorAll(":scope > div").forEach((card, idx) => {
+            if (!t.cards[idx]) return;
+            const h3 = card.querySelector("h3");
+            const p = card.querySelector("p");
+            if (h3) h3.innerHTML = t.cards[idx].title;
+            if (p) p.innerHTML = t.cards[idx].body;
+          });
+        }
+
+        // Quiz 1 headers
+        const q1Card = s1.children[3];
+        if (q1Card) {
+          const ev = q1Card.querySelector(".uppercase");
+          const h3 = q1Card.querySelector("h3");
+          const req = q1Card.querySelector(".border-amber-200");
+          const btn = q1Card.querySelector('button[onclick="submitQuiz1()"]');
+          if (ev) ev.textContent = t.q1Eval;
+          if (h3) h3.textContent = t.q1Title;
+          if (req) req.textContent = t.qReq;
+          if (btn) btn.textContent = t.q1Btn;
+        }
+      }
+
+      // Stage 2
+      const s2 = document.getElementById("stage-2-content");
+      if (s2) {
+        const simCard = s2.children[0];
+        if (simCard) {
+          const badge = simCard.querySelector(".uppercase");
+          const h2 = simCard.querySelector("h2");
+          const sub = simCard.querySelector("p.text-xs");
+          const rst = simCard.querySelector('button[onclick="resetSimulation()"]');
+          if (badge) badge.textContent = t.simBadge;
+          if (h2) h2.textContent = t.simTitle;
+          if (sub) sub.textContent = t.simSub;
+          if (rst) rst.textContent = t.simReset;
+        }
+        const d5Card = s2.children[1];
+        if (d5Card) {
+          const badge = d5Card.querySelector("span.rounded-full");
+          const h2 = d5Card.querySelector("h2");
+          if (badge) badge.textContent = t.d5Badge;
+          if (h2) h2.innerHTML = t.d5Title;
+          d5Card.querySelectorAll("thead th").forEach((th, i) => { if (t.d5Headers[i]) th.textContent = t.d5Headers[i]; });
+          d5Card.querySelectorAll("tbody tr").forEach((tr, r) => {
+            if (!t.d5Rows[r]) return;
+            tr.querySelectorAll("td").forEach((td, c) => { if (t.d5Rows[r][c]) td.innerHTML = t.d5Rows[r][c]; });
+          });
+        }
+        const q2Card = s2.children[2];
+        if (q2Card) {
+          const ev = q2Card.querySelector(".uppercase");
+          const h3 = q2Card.querySelector("h3");
+          const req = q2Card.querySelector(".border-amber-200");
+          const btn = q2Card.querySelector('button[onclick="submitQuiz2()"]');
+          if (ev) ev.textContent = t.q2Eval;
+          if (h3) h3.textContent = t.q2Title;
+          if (req) req.textContent = t.qReq;
+          if (btn) btn.textContent = t.q2Btn;
+        }
+      }
+
+      // Stage 3
+      const s3 = document.getElementById("stage-3-content");
+      if (s3) {
+        const t4Card = s3.children[0];
+        if (t4Card) {
+          const badge = t4Card.querySelector("span.rounded-full");
+          const h2 = t4Card.querySelector("h2");
+          if (badge) badge.textContent = t.t4Badge;
+          if (h2) h2.textContent = t.t4Title;
+          t4Card.querySelectorAll(".grid > div").forEach((div, idx) => {
+            if (!t.t4Cards[idx]) return;
+            const h3 = div.querySelector("h3");
+            const p = div.querySelector("p");
+            if (h3) h3.textContent = t.t4Cards[idx].title;
+            if (p) p.innerHTML = t.t4Cards[idx].body;
+          });
+        }
+        const exCard = s3.children[1];
+        if (exCard) {
+          const badge = exCard.querySelector("span.rounded-full");
+          if (badge) badge.textContent = t.exBadge;
+        }
+        const q3Card = s3.children[2];
+        if (q3Card) {
+          const ev = q3Card.querySelector(".uppercase");
+          const h3 = q3Card.querySelector("h3");
+          const req = q3Card.querySelector(".border-amber-200");
+          const btn = q3Card.querySelector('button[onclick="submitQuiz3()"]');
+          if (ev) ev.textContent = t.q3Eval;
+          if (h3) h3.textContent = t.q3Title;
+          if (req) req.textContent = t.qReq;
+          if (btn) btn.textContent = t.q3Btn;
+        }
+        const scBox = document.getElementById("safety-card-box");
+        if (scBox) {
+          const badge = scBox.querySelector("span.rounded-full");
+          const h2 = scBox.querySelector("h2");
+          const sub = scBox.querySelector("p.text-xs");
+          const pledge = document.getElementById("sc-pledge");
+          const btn = scBox.querySelector('button[onclick="completeProgram()"]');
+          if (badge) badge.textContent = t.scBadge;
+          if (h2) h2.textContent = t.scTitle;
+          if (sub) sub.textContent = t.scSub;
+          if (pledge) pledge.placeholder = t.scPledgePh;
+          if (btn) btn.textContent = t.scBtn;
+          const banner = document.getElementById("completion-banner");
+          if (banner) {
+            const bh3 = banner.querySelector("h3");
+            const bp = banner.querySelector("p");
+            if (bh3) bh3.textContent = t.completeTitle;
+            if (bp) bp.innerHTML = t.completeBody;
+          }
+        }
+      }
+
+      // Stories tab
+      const vCerita = document.getElementById("view-cerita");
+      if (vCerita) {
+        const h2 = vCerita.querySelector("h2");
+        const badge = vCerita.querySelector("span.rounded-full");
+        const sub = vCerita.querySelector("p.text-xs");
+        const ph = document.getElementById("story-input");
+        const send = vCerita.querySelector('button[type="submit"]');
+        if (h2) h2.textContent = t.storyTitle;
+        if (badge) badge.textContent = t.storyBadge;
+        if (sub) sub.textContent = t.storySub;
+        if (ph) ph.placeholder = t.storyPh;
+        if (send) send.textContent = t.storySend;
+      }
+
+      // Journal tab
+      const vJurnal = document.getElementById("view-jurnal");
+      if (vJurnal) {
+        const lockH2 = document.querySelector("#journal-pin-gate h2");
+        const lockBtn = document.querySelector("#journal-pin-gate button");
+        const jH2 = document.querySelector("#journal-main h2");
+        const jSub = document.querySelector("#journal-main p.text-xs");
+        const lockAct = document.querySelector('button[onclick="lockJournal()"]');
+        const jPh = document.getElementById("journal-text");
+        const jSave = document.querySelector('#journal-main button[type="submit"]');
+        if (lockH2) lockH2.textContent = t.journalLockTitle;
+        if (lockBtn) lockBtn.textContent = t.journalLockBtn;
+        if (jH2) jH2.textContent = t.journalHeader;
+        if (jSub) jSub.textContent = t.journalSub;
+        if (lockAct) lockAct.textContent = t.journalLockAction;
+        if (jPh) jPh.placeholder = t.journalPh;
+        if (jSave) jSave.textContent = t.journalSave;
+      }
+
+      // Help tab
+      const vBantuan = document.getElementById("view-bantuan");
+      if (vBantuan) {
+        const bannerH2 = vBantuan.querySelector(".bg-rose-600 h2");
+        const bannerP = vBantuan.querySelector(".bg-rose-600 p");
+        if (bannerH2) bannerH2.textContent = t.helpTitle;
+        if (bannerP) bannerP.textContent = t.helpSub;
+        const callA = vBantuan.querySelector('a[href^="tel:"]');
+        const waA = vBantuan.querySelector('a[href*="wa.me"]');
+        if (callA) callA.textContent = t.helpCall;
+        if (waA) waA.textContent = t.helpWa;
+        const gBadge = document.getElementById("guru-bk-badge");
+        const gTitle = document.getElementById("guru-bk-title");
+        const gDesc = document.getElementById("guru-bk-desc");
+        const gLabel = document.getElementById("guru-bk-btn-label");
+        if (gBadge) gBadge.textContent = currentLang === "en" ? "School Counseling • WhatsApp" : "Konseling Sekolah • WhatsApp";
+        if (gTitle) gTitle.textContent = "Guru BK";
+        if (gDesc) gDesc.textContent = currentLang === "en"
+          ? "Contact your school counselor for help and guidance."
+          : "Hubungi Guru BK untuk mendapatkan bantuan dan pendampingan.";
+        if (gLabel) gLabel.textContent = currentLang === "en"
+          ? "Contact School Counselor"
+          : "Hubungi Guru BK";
+
+      }
+
+      // Ollie
+      const ollieStrong = document.querySelector("#ollie-speech strong");
+      const ollieBtn = document.querySelector("#ollie-widget button");
+      const ollieTip = document.getElementById("ollie-tip-text");
+      if (ollieStrong) ollieStrong.textContent = t.ollieName;
+      if (ollieBtn) ollieBtn.title = t.ollieTitle;
+      if (ollieTip) ollieTip.textContent = t.ollieTips[ollieTipIndex % t.ollieTips.length];
+
+      // Footer
+      const footerSpan = document.querySelector("footer span.font-bold");
+      if (footerSpan) footerSpan.textContent = t.footerLeft;
+
+      // Re-render dynamic quizzes & stories while preserving user data
+      if (currentUser) {
+        renderQuizzes();
+        renderStories();
+        renderSafeCircleInHelp();
+        if (!document.getElementById("journal-main").classList.contains("hidden")) {
+          renderJournalEntries();
+        }
+      }
+    }
+
+    function injectLanguageSwitcher() {
+      const safetyBar = document.getElementById("safety-bar");
+      if (!safetyBar || document.getElementById("lang-switcher")) return;
+      const rightGroup = safetyBar.querySelector(".max-w-6xl > div:last-child");
+      if (!rightGroup) return;
+      const wrap = document.createElement("div");
+      wrap.id = "lang-switcher";
+      wrap.className = "flex items-center gap-1 bg-slate-800 p-0.5 rounded-lg border border-slate-700";
+      wrap.innerHTML = `
+        <button type="button" data-lang-btn="id" onclick="applyLanguage('id')" class="px-2.5 py-1 rounded-md text-xs font-extrabold bg-indigo-500 text-white cursor-pointer transition">ID</button>
+        <button type="button" data-lang-btn="en" onclick="applyLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-bold text-slate-300 hover:text-white cursor-pointer transition">EN</button>
+      `;
+      rightGroup.insertBefore(wrap, rightGroup.firstChild);
+    }
+
+    // Override local video check to use project-relative assets/videos/video.mp4 with <source> element
+    const origCheckVideo = checkLocalVideoAvailability;
+    checkLocalVideoAvailability = function () {
+      const wrapper = document.getElementById("video-wrapper");
+      const vid = document.getElementById("lesson-video");
+      if (!wrapper || !vid) return;
+      wrapper.classList.remove("hidden");
+      if (!vid.querySelector('source[src="assets/videos/video.mp4"]')) {
+        const src = document.createElement("source");
+        src.src = "assets/videos/video.mp4";
+        src.type = "video/mp4";
+        vid.prepend(src);
+      }
+      vid.addEventListener("error", function () {
+        const fb = document.getElementById("yt-fallback-wrap");
+        if (fb) {
+          vid.classList.add("hidden");
+          fb.classList.remove("hidden");
+        }
+      }, { once: true });
+      vid.load();
+    };
+
+    // Preserve quiz & simulation language on re-render
+    const origRenderQuizzes = renderQuizzes;
+    renderQuizzes = function () {
+      const q1 = currentLang === "en" ? quiz1DataEN : quiz1Data;
+      const q2 = currentLang === "en" ? quiz2DataEN : quiz2Data;
+      const q3 = currentLang === "en" ? quiz3DataEN : quiz3Data;
+      renderQuizItems(q1, "quiz-1-container", "q1");
+      renderQuizItems(q2, "quiz-2-container", "q2");
+      renderQuizItems(q3, "quiz-3-container", "q3");
+    };
+
+    const origEvaluateQuiz = evaluateQuiz;
+    evaluateQuiz = function (data, prefix, stageNum, resultId) {
+      const activeData = stageNum === 1
+        ? (currentLang === "en" ? quiz1DataEN : quiz1Data)
+        : stageNum === 2
+          ? (currentLang === "en" ? quiz2DataEN : quiz2Data)
+          : (currentLang === "en" ? quiz3DataEN : quiz3Data);
+      let score = 0;
+      for (let i = 0; i < activeData.length; i++) {
+        const chosen = document.querySelector(`input[name="${prefix}-q-${i}"]:checked`);
+        if (chosen && parseInt(chosen.value, 10) === activeData[i].ans) score++;
+      }
+      const t = i18n[currentLang];
+      const resEl = document.getElementById(resultId);
+      currentUser.scores[`s${stageNum}`] = score;
+      if (score >= 7) {
+        if (stageNum < 3 && currentUser.unlockedStage <= stageNum) {
+          currentUser.unlockedStage = stageNum + 1;
+        }
+        syncUserData();
+        updateStageUI();
+        selectStage(stageNum);
+        resEl.className = "text-sm font-bold text-emerald-700 bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-200";
+        resEl.innerHTML = stageNum < 3
+          ? `${t.quizPassNext(score, stageNum + 1)} <button onclick="selectStage(${stageNum + 1})" class="ml-2 underline font-extrabold cursor-pointer">→</button>`
+          : t.quizPassLast(score);
+      } else {
+        syncUserData();
+        resEl.className = "text-sm font-bold text-rose-700 bg-rose-50 px-4 py-2 rounded-xl border border-rose-200";
+        resEl.textContent = t.quizFail(score);
+      }
+    };
+
+    const origCycleOllieTip = cycleOllieTip;
+    cycleOllieTip = function () {
+      const tips = i18n[currentLang].ollieTips;
+      ollieTipIndex = (ollieTipIndex + 1) % tips.length;
+      document.getElementById("ollie-tip-text").textContent = tips[ollieTipIndex];
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      injectLanguageSwitcher();
+      applyLanguage(currentLang);
+      checkLocalVideoAvailability();
+    });
+  </script>
+
+  <script>
+    (function () {
+      const EXTRA_I18N = {
+        id: {
+          moods: [
+            "😊 Senang",
+            "😌 Tenang",
+            "🤔 Bingung",
+            "😟 Risih / Tidak Nyaman",
+            "😨 Takut / Cemas"
+          ],
+          safeCircleLabels: [
+            "Ibu / Ayah",
+            "Kakak / Saudara",
+            "Sahabat / Bestie",
+            "Guru BK / Wali Kelas",
+            "Lainnya"
+          ],
+          safeCircleNamePh: "Nama...",
+          safeCircleOtherPh: "Tulis siapa...",
+          safeCircleSapa: "Layanan SAPA 129 (129)",
+          safeCircleListPrefix: "Pilihan Lingkaran Aman",
+          safeCircleNamesPrefix: "Nama Kontak Terdekat",
+          safeCirclePledgePrefix: "Janjiku",
+          safeCircleDefault: "Ibu / Ayah, Guru BK",
+          authErrorLogin: "Kode Peserta atau Password salah.",
+          authErrorPassMismatch: "Konfirmasi password tidak cocok.",
+          authErrorCodeExists: "Kode Peserta sudah terdaftar. Silakan masuk menggunakan akun tersebut.",
+          journalPinErrorFormat: "PIN harus berupa 4 digit angka.",
+          journalPinErrorWrong: "PIN salah. Silakan coba lagi.",
+          journalPinDescNew: "Buat PIN 4 digit agar catatan harianmu tetap rahasia dan hanya bisa dibuka olehmu.",
+          journalPinDescExist: "Masukkan PIN 4 digit kamu untuk membuka catatan harian.",
+          storyEmptyAlert: "Silakan tulis ceritamu terlebih dahulu.",
+          journalEmptyAlert: "Silakan tulis catatan jurnalmu terlebih dahulu.",
+          rakaSender: "Raka (Kenalan Game)",
+          storyJustNow: "Baru saja",
+          helloPrefix: "Halo,",
+          mobileLyrics: [
+            ["\"Ini area privasiku, privasiku, privasiku. Ini adalah privasiku.\"", "Tubuh dan bagian pribadi tubuh adalah milikmu sepenuhnya.", "Foto pribadi, kondisi kamar, alamat rumah, jadwal sekolah, dan kata sandi wajib dijaga."],
+            ["\"Jangan kamu lihat, jangan kamu sentuh, jangan kamu pegang.\"", "Orang lain dilarang melihat atau menyentuh tanpa izin.", "Kenalan daring dilarang meminta foto/video pribadi atau mengajak bertemu berdua di tempat sepi."],
+            ["\"Kalau kamu melihatnya, menyentuhnya, memegangnya.\"", "Sinyal bahaya! Jika batas mulai dilewati atau muncul paksaan, segera hentikan.", "Sinyal bahaya! Jika batas mulai dilewati atau muncul paksaan, segera hentikan."],
+            ["\"Kalau kamu melihatnya, aku bilang Ibuku, aku bilang Ayahku, aku bilang Guruku.\"", "Jangan dipendam sendiri—segera ceritakan kepada Ibu, Ayah, atau Guru BK.", "Jangan dipendam sendiri—segera ceritakan kepada Ibu, Ayah, atau Guru BK."]
+          ],
+          mobileD5: [
+            ["D1 — Didekati", "Memuji berlebihan di grup gim & menyamakan hobi.", "Menyapa ramah di sekitar sekolah & berpura-pura paling peduli."],
+            ["D2 — Dijauhkan", "Mengajak pindah ke DM pribadi & merahasiakan chat.", "Mengajak mengobrol berdua di tempat sepi jauh dari teman."],
+            ["D3 — Diyakinkan", "Memberi item/diamond gratis agar berutang budi.", "Mentraktir jajan, memberi hadiah, atau menawarkan tumpangan."],
+            ["D4 — Dilanggar", "Meminta foto pribadi di kamar atau video call privat.", "Menyentuh tangan/pundak tanpa izin atau mengajak ke ruang tertutup."],
+            ["D5 — Ditakuti", "Mengancam menyebarkan chat/foto pribadi jika menolak.", "Mengancam marah atau menakut-nakuti akan menyalahkan korban."]
+          ],
+          examplesHtml: [
+            "<span class=\"font-extrabold text-amber-800\">Contoh 1 (Online • D2 Dijauhkan):</span> Raka mengajak pindah ke DM pribadi agar tidak diketahui orang tua. <br><strong>Aksi 4T:</strong> <em>Tolak</em> (<em>\"Tidak usah DM, kita mengobrol di grup saja agar terbuka\"</em>) + <em>Tandai</em> (waspadai akun pelaku).",
+            "<span class=\"font-extrabold text-rose-800\">Contoh 2 (Online • D3→D4 Dilanggar):</span> Raka mengungkit item gratis lalu meminta foto pribadi di kamar. <br><strong>Aksi 4T:</strong> <em>Tolak</em> (<em>\"Tidak mau, bantuanmu kemarin bukan alasan untuk memaksaku\"</em>) → <em>Tandai</em> (screenshot chat & profil) → <em>Tutup</em> (blokir & laporkan) → <em>Terbuka</em> (cerita ke orang tua/Guru BK).",
+            "<span class=\"font-extrabold text-rose-800\">Contoh 3 (Offline & Ancaman • D4→D5 Ditakuti):</span> Kenalan baru menyentuh pundak tanpa izin, mengajak ke ruangan sepi, dan mengancam akan menyalahkanmu jika melapor. <br><strong>Aksi 4T:</strong> <em>Tolak</em> (tepis, mundur cepat ke tempat ramai) → <em>Tandai</em> (ingat ciri pelaku & lokasi) → <em>Tutup</em> (hindari lokasi sepi sendirian) → <em>Terbuka</em> (segera lapor orang tua/Guru BK)."
+          ],
+          helpCircleTitle: "Lingkaran Aman Pribadiku",
+          helpCircleBadge: "Tersinkronisasi dari My Safety Card",
+          helpGovBadge: "Layanan Resmi Pemerintah (Gratis 24 Jam)",
+          helpGovTitle: "SAPA 129 (KemenPPPA RI)"
+        },
+        en: {
+          moods: [
+            "😊 Happy",
+            "😌 Calm",
+            "🤔 Confused",
+            "😟 Uneasy / Uncomfortable",
+            "😨 Scared / Anxious"
+          ],
+          safeCircleLabels: [
+            "Mom / Dad",
+            "Older Sibling / Relative",
+            "Close Friend / Bestie",
+            "School Counselor / Homeroom Teacher",
+            "Other"
+          ],
+          safeCircleNamePh: "Name...",
+          safeCircleOtherPh: "Who...",
+          safeCircleSapa: "SAPA 129 Service (129)",
+          safeCircleListPrefix: "Safe Circle Choices",
+          safeCircleNamesPrefix: "Nearby Contacts",
+          safeCirclePledgePrefix: "My Pledge",
+          safeCircleDefault: "Mom / Dad, School Counselor",
+          authErrorLogin: "Invalid Participant Code or Password.",
+          authErrorPassMismatch: "Password confirmation does not match.",
+          authErrorCodeExists: "Participant Code is already registered. Please sign in with that account.",
+          journalPinErrorFormat: "PIN must be a 4-digit number.",
+          journalPinErrorWrong: "Incorrect PIN. Please try again.",
+          journalPinDescNew: "Create a 4-digit PIN so your daily notes stay private and only open for you.",
+          journalPinDescExist: "Enter your 4-digit PIN to open your journal.",
+          storyEmptyAlert: "Please write your story first.",
+          journalEmptyAlert: "Please write your journal entry first.",
+          rakaSender: "Raka (Game Contact)",
+          storyJustNow: "Just now",
+          helloPrefix: "Hi,",
+          mobileLyrics: [
+            ["\"This is my private area, private area, private area. This is my privacy.\"", "Offline: Your body and private body parts belong fully to you.", "Online: Private photos, bedroom views, home address, school schedule, and passwords must be protected."],
+            ["\"Do not look at it, do not touch it, do not hold it.\"", "Offline: Others may not look or touch without consent.", "Online: Contacts must not ask for private photos/videos or invite you alone to quiet places."],
+            ["\"If you look at it, touch it, hold it.\"", "Offline & Online: Warning sign! If boundaries are crossed or pressure starts, stop immediately.", "Offline & Online: Warning sign! If boundaries are crossed or pressure starts, stop immediately."],
+            ["\"If you look at it, I tell my Mom, I tell my Dad, I tell my Teacher.\"", "Offline & Online: Do not carry it alone—tell Mom, Dad, or a school counselor right away.", "Offline & Online: Do not carry it alone—tell Mom, Dad, or a school counselor right away."]
+          ],
+          mobileD5: [
+            ["D1 — Drawn In", "Over-praising in game groups & matching hobbies.", "Friendly greetings near school & acting most caring."],
+            ["D2 — Distanced", "Moving to private DMs & hiding chats.", "Inviting you alone to a quiet spot away from friends."],
+            ["D3 — Dependent", "Free items/diamonds to build obligation.", "Buying snacks, giving gifts, or offering rides."],
+            ["D4 — Disrespected", "Asking for bedroom photos or private video calls.", "Touching hands/shoulders without consent or closed rooms."],
+            ["D5 — Dominated", "Threatening to leak chats/photos if you refuse.", "Threatening anger or saying adults will blame you."]
+          ],
+          examplesHtml: [
+            "<span class=\"font-extrabold text-amber-800\">Example 1 (Online • D2 Distanced):</span> Raka asks to move to private DMs away from parents. <br><strong>4T Action:</strong> <em>Turn Down</em> (<em>\"No need for DMs, let's chat in the group so it's open\"</em>) + <em>Take Evidence</em> (watch the account).",
+            "<span class=\"font-extrabold text-rose-800\">Example 2 (Online • D3→D4 Disrespected):</span> Raka brings up free items then asks for bedroom photos. <br><strong>4T Action:</strong> <em>Turn Down</em> (<em>\"No, past help doesn't let you pressure me\"</em>) → <em>Take Evidence</em> (screenshot chat & profile) → <em>Terminate</em> (block & report) → <em>Tell</em> (parents/counselor).",
+            "<span class=\"font-extrabold text-rose-800\">Example 3 (Offline & Threat • D4→D5 Dominated):</span> A new contact touches your shoulder without consent, invites you to a quiet room, and threatens blame if reported. <br><strong>4T Action:</strong> <em>Turn Down</em> (step back to a crowd) → <em>Take Evidence</em> (note traits & place) → <em>Terminate</em> (avoid quiet spots alone) → <em>Tell</em> (parents/counselor)."
+          ],
+          helpCircleTitle: "My Personal Safe Circle",
+          helpCircleBadge: "Synced from My Safety Card",
+          helpGovBadge: "Official Government Service (Free 24/7)",
+          helpGovTitle: "SAPA 129 (Ministry of Women Empowerment & Child Protection)"
+        }
+      };
+
+      let simHistory = [];
+
+      function getExtra() {
+        return EXTRA_I18N[currentLang] || EXTRA_I18N.id;
+      }
+
+      function applyDeepTranslations() {
+        const ex = getExtra();
+        const t = i18n[currentLang] || i18n.id;
+
+        // Hello prefix
+        const navP = document.querySelector("header p.text-\\[11px\\]");
+        if (navP && typeof currentUser !== "undefined" && currentUser) {
+          navP.innerHTML = `${ex.helloPrefix} <strong id="user-display-name" class="text-indigo-600">${currentUser.nickname}</strong> (<span id="user-display-code">${currentUser.code}</span>)`;
+        }
+
+        // Mood selector
+        const moodBtns = document.querySelectorAll("#mood-selector .mood-btn");
+        moodBtns.forEach((btn, i) => {
+          if (!ex.moods[i]) return;
+          const isSelected = btn.className.includes("bg-indigo-50");
+          btn.textContent = ex.moods[i];
+          btn.setAttribute("onclick", `selectMood('${ex.moods[i].replace(/'/g, "\'")}')`);
+          if (isSelected && typeof selectedMood !== "undefined") selectedMood = ex.moods[i];
+        });
+        const moodLbl = document.querySelector('label[for="journal-text"]')?.previousElementSibling || document.querySelector("#journal-main label");
+        if (moodLbl) moodLbl.textContent = t.journalMoodLabel;
+
+        // Safety card checkboxes & placeholders
+        const scLabels = document.querySelectorAll("#safety-card-box .grid label");
+        scLabels.forEach((lbl, i) => {
+          const cb = lbl.querySelector('input[type="checkbox"]');
+          const txt = lbl.querySelector('input[type="text"]');
+          const span = lbl.querySelector("span");
+          if (cb && cb.disabled && span) {
+            span.textContent = ex.safeCircleSapa;
+            return;
+          }
+          if (ex.safeCircleLabels[i]) {
+            if (cb) cb.value = ex.safeCircleLabels[i];
+            if (span) span.textContent = ex.safeCircleLabels[i];
+            if (txt) txt.placeholder = i === 4 ? ex.safeCircleOtherPh : ex.safeCircleNamePh;
+          }
+        });
+        const scQLabels = document.querySelectorAll("#safety-card-box > div > div > label.block");
+        if (scQLabels[0]) scQLabels[0].textContent = t.scQ1;
+        if (scQLabels[1]) scQLabels[1].textContent = t.scQ2;
+
+        // Mobile lyrics & mobile D5
+        const mobLyrics = document.querySelectorAll("#stage-1-content .md\\:hidden > div");
+        mobLyrics.forEach((card, i) => {
+          const row = ex.mobileLyrics[i];
+          if (!row) return;
+          const ps = card.querySelectorAll("p");
+          if (ps[0]) ps[0].textContent = row[0];
+          if (ps[1]) ps[1].innerHTML = row[1];
+          if (ps[2]) ps[2].innerHTML = row[2];
+        });
+        const mobD5 = document.querySelectorAll("#stage-2-content .md\\:hidden > div");
+        mobD5.forEach((card, i) => {
+          const row = ex.mobileD5[i];
+          if (!row) return;
+          const st = card.querySelector("strong");
+          const p = card.querySelector("p");
+          if (st) st.textContent = row[0];
+          if (p) p.innerHTML = `${row[1]}<br>${row[2]}`;
+        });
+
+        // Stage 3 examples
+        const exCards = document.querySelectorAll("#stage-3-content > div:nth-child(2) .space-y-3 > div");
+        exCards.forEach((div, i) => {
+          if (ex.examplesHtml[i]) div.innerHTML = ex.examplesHtml[i];
+        });
+
+        // Help cards headings & badges
+        const helpCards = document.querySelectorAll("#view-bantuan .grid > div");
+        if (helpCards[0]) {
+          const b = helpCards[0].querySelector("span");
+          const h3 = helpCards[0].querySelector("h3");
+          const p = helpCards[0].querySelector("p");
+          if (b) b.textContent = ex.helpGovBadge;
+          if (h3) h3.textContent = ex.helpGovTitle;
+          if (p) p.textContent = t.helpGovDesc;
+        }
+        if (helpCards[1]) {
+          const b = helpCards[1].querySelector("span");
+          const h3 = helpCards[1].querySelector("h3");
+          if (b) b.textContent = ex.helpCircleBadge;
+          if (h3) h3.textContent = ex.helpCircleTitle;
+        }
+      }
+
+      // Wrap simulation functions so history re-renders in selected language
+      const baseResetSim = window.resetSimulation;
+      window.resetSimulation = function () {
+        simHistory = [];
+        if (typeof baseResetSim === "function") baseResetSim();
+      };
+
+      const baseChooseSim = window.chooseSimOption;
+      window.chooseSimOption = function (optIdx) {
+        const steps = currentLang === "en" ? simStepsEN : simSteps;
+        const step = steps[simIndex];
+        const chosen = step && step.opts[optIdx];
+        if (step && chosen) {
+          simHistory.push({ idx: simIndex, optIdx, nextLight: chosen.nextLight });
+        }
+        if (typeof baseChooseSim === "function") baseChooseSim(optIdx);
+      };
+
+      const baseRenderSimStep = window.renderSimStep;
+      window.renderSimStep = function () {
+        const steps = currentLang === "en" ? simStepsEN : simSteps;
+        const ex = getExtra();
+        const t = i18n[currentLang] || i18n.id;
+        const box = document.getElementById("sim-chat-box");
+        const optsBox = document.getElementById("sim-options-box");
+        if (!box || !optsBox) return;
+
+        box.innerHTML = "";
+        let lastLight = steps[0] ? steps[0].light : "green";
+        for (const h of simHistory) {
+          const s = steps[h.idx];
+          const ch = s && s.opts[h.optIdx];
+          if (!s || !ch) continue;
+          box.innerHTML += `
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-bold shrink-0">RK</div>
+              <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 max-w-md text-sm text-slate-800">
+                <span class="block text-[10px] font-bold text-slate-400 mb-0.5">${ex.rakaSender}</span>
+                ${s.raka}
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <div class="bg-indigo-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm max-w-md text-sm">
+                ${ch.text}
+              </div>
+            </div>
+          `;
+          lastLight = ch.nextLight;
+        }
+
+        const step = steps[simIndex];
+        document.getElementById("sim-progress-text").textContent = t.simProgress(Math.min(simIndex + 1, steps.length), steps.length);
+        if (step) {
+          updateTrafficLight(simHistory.length ? lastLight : step.light);
+          box.innerHTML += `
+            <div class="flex items-start gap-2.5 fade-in">
+              <div class="w-8 h-8 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-bold shrink-0">RK</div>
+              <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 max-w-md text-sm text-slate-800">
+                <span class="block text-[10px] font-bold text-slate-400 mb-0.5">${ex.rakaSender}</span>
+                ${step.raka}
+              </div>
+            </div>
+          `;
+          optsBox.innerHTML = step.opts.map((o, idx) => `
+            <button onclick="chooseSimOption(${idx})" class="w-full text-left p-3 rounded-xl bg-indigo-50/60 hover:bg-indigo-100 border border-indigo-200 text-sm font-medium text-slate-800 transition cursor-pointer">
+              💬 ${o.text}
+            </button>
+          `).join("");
+        } else {
+          updateTrafficLight(lastLight);
+          optsBox.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold">
+              ${t.simDone}
+            </div>
+          `;
+        }
+        box.scrollTop = box.scrollHeight;
+      };
+
+      // Wrap renderSafeCircleInHelp for bilingual output
+      window.renderSafeCircleInHelp = function () {
+        const container = document.getElementById("help-safe-circle-list");
+        const ex = getExtra();
+        if (!container) return;
+        if (!currentUser || !currentUser.safetyCard) {
+          container.innerHTML = `<p class="text-xs text-slate-400 italic">${i18n[currentLang].helpCircleEmpty}</p>`;
+          return;
+        }
+        const { circle, names, pledge } = currentUser.safetyCard;
+        container.innerHTML = `
+          <ul class="list-disc list-inside text-xs space-y-1 text-slate-700">
+            <li><strong>${ex.safeCircleListPrefix}:</strong> ${(circle && circle.length ? circle.join(", ") : ex.safeCircleDefault)}</li>
+            ${names && names.length ? `<li><strong>${ex.safeCircleNamesPrefix}:</strong> ${names.join(", ")}</li>` : ""}
+            ${pledge ? `<li><strong>${ex.safeCirclePledgePrefix}:</strong> <em>"${pledge}"</em></li>` : ""}
+          </ul>
+        `;
+      };
+
+      // Update story posting-as label & journal empty text
+      const origRenderJournal = window.renderJournalEntries;
+      window.renderJournalEntries = function () {
+        if (typeof origRenderJournal === "function") origRenderJournal();
+        const list = document.getElementById("journal-entries-list");
+        if (list && currentUser && (!currentUser.journals || !currentUser.journals.length)) {
+          list.innerHTML = `<p class="text-center text-xs text-slate-400 py-4">${i18n[currentLang].journalEmpty}</p>`;
+        }
+      };
+
+      // Localize auth error displays & story alias label
+      const origApplyLang2 = window.applyLanguage;
+      window.applyLanguage = function (lang) {
+        origApplyLang2(lang);
+        const t = i18n[currentLang] || i18n.id;
+        const ex = getExtra();
+        const postingLabel = document.getElementById("anon-alias-label")?.parentElement;
+        if (postingLabel && currentUser) {
+          postingLabel.innerHTML = `${t.storyPostingAs} <strong id="anon-alias-label" class="text-slate-600">${currentUser.alias}</strong>`;
+        }
+        const loginErr = document.getElementById("login-error");
+        if (loginErr && !loginErr.classList.contains("hidden")) {
+          loginErr.textContent = ex.authErrorLogin;
+        }
+        const regErr = document.getElementById("reg-error");
+        if (regErr && !regErr.classList.contains("hidden")) {
+          if (regErr.textContent.includes("cocok") || regErr.textContent.includes("match")) regErr.textContent = ex.authErrorPassMismatch;
+          else regErr.textContent = ex.authErrorCodeExists;
+        }
+        const pinErr = document.getElementById("journal-pin-error");
+        if (pinErr && !pinErr.classList.contains("hidden")) {
+          if (pinErr.textContent.includes("4 digit") || pinErr.textContent.includes("4-digit")) pinErr.textContent = ex.journalPinErrorFormat;
+          else pinErr.textContent = ex.journalPinErrorWrong;
+        }
+      };
+
+      // Wrap renderStories to localize preset comments & likes label while keeping user stories intact
+      window.renderStories = function () {
+        const stories = getStories();
+        const feed = document.getElementById("stories-feed");
+        const t = i18n[currentLang] || i18n.id;
+        if (!feed) return;
+        feed.innerHTML = stories.map((st) => `
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3 card-hover">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xs flex items-center justify-center">🛡️</div>
+                <div>
+                  <span class="font-bold text-slate-900 text-sm block leading-none">${st.author}</span>
+                  <span class="text-[11px] text-slate-400">${st.time}</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${st.text}</p>
+            <div class="pt-2 border-t flex flex-wrap items-center gap-3">
+              <button onclick="toggleLikeStory(${st.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold ${st.liked ? "bg-rose-100 text-rose-700" : "bg-slate-100 text-slate-600 hover:bg-rose-50"} transition cursor-pointer">
+                ❤️ ${st.likes} ${t.storyLikes}
+              </button>
+              <select onchange="addPresetComment(${st.id}, this)" class="text-xs bg-slate-100 text-slate-700 font-semibold px-3 py-1.5 rounded-xl outline-none cursor-pointer">
+                <option value="">${t.storyCommentDefault}</option>
+                ${t.presetComments.map((c) => `<option value="${c}">${c}</option>`).join("")}
+              </select>
+            </div>
+            ${st.comments && st.comments.length ? `
+              <div class="bg-slate-50 rounded-xl p-3 space-y-1.5">
+                ${st.comments.map((c) => `<div class="text-xs text-slate-600">🤍 ${c}</div>`).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+      };
+
+      // Wrap applyLanguage to also call applyDeepTranslations & re-render simulation
+      const baseApplyLanguage = window.applyLanguage;
+      window.applyLanguage = function (lang) {
+        if (typeof baseApplyLanguage === "function") baseApplyLanguage(lang);
+        applyDeepTranslations();
+        if (document.getElementById("sim-chat-box")) {
+          window.renderSimStep();
+        }
+      };
+
+      // Localize auth/journal error messages & alerts
+      window.alert = function (msg) {
+        const ex = getExtra();
+        if (typeof msg === "string" && msg.includes("Tahap ")) {
+          const m = msg.match(/Tahap\s+(\d+)/);
+          if (m) {
+            const prev = parseInt(m[1], 10);
+            msg = i18n[currentLang].stageLockAlert(prev, prev + 1);
+          }
+        }
+        console.log("[GROOMTRACK]", msg);
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        applyDeepTranslations();
+      });
+    })();
+  </script>
+
+
 </body>
 </html>
