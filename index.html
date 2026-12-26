@@ -979,6 +979,7 @@
     }
 
     function logoutUser() {
+      setJournalUnlocked(false);
       localStorage.removeItem("groomtrack_active_code");
       currentUser = null;
       document.getElementById("main-app").classList.add("hidden");
@@ -1023,14 +1024,7 @@
       document.getElementById(`view-${tabName}`).classList.remove("hidden");
 
       if (tabName === "jurnal") {
-        const desc = document.getElementById("journal-pin-desc");
-        desc.textContent = currentLang === "en"
-          ? (currentUser.journalPin
-              ? "Enter your 4-digit PIN to open your journal entries."
-              : "Create a new 4-digit PIN to keep your journal entries private.")
-          : (currentUser.journalPin
-              ? "Masukkan PIN 4 digit kamu untuk membuka catatan harian."
-              : "Buat PIN 4 digit baru agar catatan harianmu tetap rahasia.");
+        syncJournalGateState();
       }
     }
 
@@ -1330,6 +1324,65 @@
       }
     }
 
+    let journalUnlockedSession = false;
+
+    function getJournalSessionKey() {
+      return currentUser ? `groomtrack_journal_unlocked_${currentUser.code}` : "";
+    }
+
+    function isJournalUnlocked() {
+      if (!currentUser || !currentUser.journalPin) return false;
+      if (journalUnlockedSession) return true;
+      return sessionStorage.getItem(getJournalSessionKey()) === "1";
+    }
+
+    function setJournalUnlocked(unlocked) {
+      journalUnlockedSession = !!unlocked;
+      const key = getJournalSessionKey();
+      if (key) {
+        if (unlocked) sessionStorage.setItem(key, "1");
+        else sessionStorage.removeItem(key);
+      }
+    }
+
+    function syncJournalGateState() {
+      if (!currentUser) return;
+      const gate = document.getElementById("journal-pin-gate");
+      const main = document.getElementById("journal-main");
+      const desc = document.getElementById("journal-pin-desc");
+      const btn = gate ? gate.querySelector("button") : null;
+      const err = document.getElementById("journal-pin-error");
+      const hasPin = Boolean(currentUser.journalPin);
+      const unlocked = isJournalUnlocked();
+
+      if (err) err.classList.add("hidden");
+
+      if (hasPin && unlocked) {
+        if (gate) gate.classList.add("hidden");
+        if (main) main.classList.remove("hidden");
+        renderJournalEntries();
+        return;
+      }
+
+      if (main) main.classList.add("hidden");
+      if (gate) gate.classList.remove("hidden");
+
+      if (desc) {
+        desc.textContent = currentLang === "en"
+          ? (hasPin
+              ? "Enter your 4-digit PIN to open your journal entries."
+              : "Create your own 4-digit PIN to keep your journal private. Once saved, you will use that same PIN to unlock it.")
+          : (hasPin
+              ? "Masukkan PIN 4 digit kamu untuk membuka catatan harian."
+              : "Buat PIN 4 digit kamu sendiri agar catatan harian tetap privat. Setelah tersimpan, PIN tersebut akan dipakai untuk membukanya.");
+      }
+      if (btn) {
+        btn.textContent = currentLang === "en"
+          ? (hasPin ? "Unlock My Journal" : "Save & Open Journal")
+          : (hasPin ? "Buka Jurnalku" : "Simpan & Buka Jurnalku");
+      }
+    }
+
     function unlockJournal() {
       const pin = document.getElementById("journal-pin-input").value.trim();
       const err = document.getElementById("journal-pin-error");
@@ -1341,21 +1394,22 @@
       if (!currentUser.journalPin) {
         currentUser.journalPin = pin;
         syncUserData();
+        setJournalUnlocked(true);
       } else if (currentUser.journalPin !== pin) {
         err.textContent = (currentLang === "en" ? "Incorrect PIN. Please try again." : "PIN salah. Silakan coba lagi.");
         err.classList.remove("hidden");
         return;
+      } else {
+        setJournalUnlocked(true);
       }
       err.classList.add("hidden");
       document.getElementById("journal-pin-input").value = "";
-      document.getElementById("journal-pin-gate").classList.add("hidden");
-      document.getElementById("journal-main").classList.remove("hidden");
-      renderJournalEntries();
+      syncJournalGateState();
     }
 
     function lockJournal() {
-      document.getElementById("journal-main").classList.add("hidden");
-      document.getElementById("journal-pin-gate").classList.remove("hidden");
+      setJournalUnlocked(false);
+      syncJournalGateState();
     }
 
     function selectMood(mood) {
@@ -2213,7 +2267,14 @@
         const jPh = document.getElementById("journal-text");
         const jSave = document.querySelector('#journal-main button[type="submit"]');
         if (lockH2) lockH2.textContent = t.journalLockTitle;
-        if (lockBtn) lockBtn.textContent = t.journalLockBtn;
+        if (lockBtn && typeof currentUser !== "undefined" && currentUser) {
+          lockBtn.textContent = currentLang === "en"
+            ? (currentUser.journalPin ? "Unlock My Journal" : "Save & Open Journal")
+            : (currentUser.journalPin ? "Buka Jurnalku" : "Simpan & Buka Jurnalku");
+        } else if (lockBtn) {
+          lockBtn.textContent = t.journalLockBtn;
+        }
+        if (typeof syncJournalGateState === "function" && currentUser) syncJournalGateState();
         if (jH2) jH2.textContent = t.journalHeader;
         if (jSub) jSub.textContent = t.journalSub;
         if (lockAct) lockAct.textContent = t.journalLockAction;
