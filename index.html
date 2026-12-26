@@ -2798,6 +2798,58 @@
         }
       };
 
+
+      const CAM_CARDS = {
+        id: [
+          {
+            h2: "1. Kubus",
+            p: "Kubus memiliki 6 sisi berbentuk persegi yang kongruen, 12 rusuk sama panjang, dan 8 titik sudut.",
+            lis: [
+              "Luas Permukaan Kubus = 6 × s²",
+              "Volume Kubus = s × s × s = s³",
+              "Panjang Diagonal Bidang = s√2"
+            ]
+          },
+          {
+            h2: "2. Balok",
+            p: "Balok memiliki 3 pasang sisi berhadapan yang sejajar dan sama luas.",
+            lis: [
+              "Luas Permukaan Balok = 2 × (pl + pt + lt)",
+              "Volume Balok = p × l × t"
+            ]
+          },
+          {
+            h2: "3. Prisma Tegak",
+            p: "Volume Prisma = Luas Alas × Tinggi Prisma | Luas Permukaan = (2 × Luas Alas) + (Keliling Alas × Tinggi).",
+            lis: []
+          }
+        ],
+        en: [
+          {
+            h2: "1. Cube",
+            p: "A cube has 6 congruent square faces, 12 edges of equal length, and 8 vertices.",
+            lis: [
+              "Surface Area of a Cube = 6 × s²",
+              "Volume of a Cube = s × s × s = s³",
+              "Face Diagonal Length = s√2"
+            ]
+          },
+          {
+            h2: "2. Rectangular Prism (Cuboid)",
+            p: "A rectangular prism has 3 pairs of opposite faces that are parallel and equal in area.",
+            lis: [
+              "Surface Area of a Cuboid = 2 × (lw + lh + wh)",
+              "Volume of a Cuboid = l × w × h"
+            ]
+          },
+          {
+            h2: "3. Right Prism",
+            p: "Volume of a Prism = Base Area × Height | Surface Area = (2 × Base Area) + (Base Perimeter × Height).",
+            lis: []
+          }
+        ]
+      };
+
       const prevApplyLang = window.applyLanguage;
       window.applyLanguage = function (lang) {
         if (typeof prevApplyLang === "function") prevApplyLang(lang);
@@ -2810,6 +2862,21 @@
           });
         });
         window.updateTrafficLight(lastTrafficColor);
+
+        const camCards = document.querySelectorAll("#camouflage-screen .space-y-4 > div");
+        const targetCam = CAM_CARDS[currentLang] || CAM_CARDS.id;
+        camCards.forEach((card, i) => {
+          const data = targetCam[i];
+          if (!data) return;
+          const h2 = card.querySelector("h2");
+          const p = card.querySelector("p");
+          if (h2) h2.textContent = data.h2;
+          if (p) p.textContent = data.p;
+          const lis = card.querySelectorAll("ul li");
+          lis.forEach((li, liIdx) => {
+            if (data.lis[liIdx]) li.textContent = data.lis[liIdx];
+          });
+        });
       };
 
       document.addEventListener("DOMContentLoaded", () => {
