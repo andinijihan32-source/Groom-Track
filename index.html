@@ -1734,11 +1734,11 @@
         d5Title: "5 Stages of <em>Child Grooming</em> Traps",
         d5Headers: ["5D Pattern Stage", "Online Context", "Offline Context"],
         d5Rows: [
-          ["D1 — Drawn In (Didekati)", "Over-praising game skills in public chats, matching hobbies, acting as a loyal listener.", "Friendly greetings near school/tutoring, excessive praise, pretending to care most."],
-          ["D2 — Distanced (Dijauhkan)", "Moving from group chat to private DMs and asking to hide messages from parents.", "Inviting you alone somewhere quiet away from friends and asking for secrecy."],
-          ["D3 — Dependent (Diyakinkan)", "Giving free game items or <em>diamonds</em> so you feel indebted and comfortable.", "Buying snacks often, giving gifts/pocket money, or offering rides home."],
-          ["D4 — Disrespected (Dilanggar)", "Adult jokes, asking for bedroom photos, private video calls, or solo meetups.", "Touching hands/shoulders without permission, sitting too close, or entering closed rooms alone."],
-          ["D5 — Dominated (Ditakuti)", "Bringing up past favors, feigning anger, or threatening to leak chats/photos if you refuse.", "Threatening anger, blaming gratitude, or scaring you that adults will blame you."]
+          ["D1 — Drawn In", "Over-praising game skills in public chats, matching hobbies, acting as a loyal listener.", "Friendly greetings near school/tutoring, excessive praise, pretending to care most."],
+          ["D2 — Distanced", "Moving from group chat to private DMs and asking to hide messages from parents.", "Inviting you alone somewhere quiet away from friends and asking for secrecy."],
+          ["D3 — Dependent", "Giving free game items or <em>diamonds</em> so you feel indebted and comfortable.", "Buying snacks often, giving gifts/pocket money, or offering rides home."],
+          ["D4 — Disrespected", "Adult jokes, asking for bedroom photos, private video calls, or solo meetups.", "Touching hands/shoulders without permission, sitting too close, or entering closed rooms alone."],
+          ["D5 — Dominated", "Bringing up past favors, feigning anger, or threatening to leak chats/photos if you refuse.", "Threatening anger, blaming gratitude, or scaring you that adults will blame you."]
         ],
         t4Badge: "Part 1 • 4T Actions (Online & Offline)",
         t4Title: "Breaking Traps with 4T: Turn Down • Take Evidence • Terminate • Tell a Trusted Adult",
@@ -2768,6 +2768,48 @@
           }
         }
         console.log("[GROOMTRACK]", msg);
+      };
+
+
+      const TRAFFIC_META = {
+        id: {
+          green:  { cls: "px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm border border-emerald-300 flex items-center gap-2", html: "<span>🟢</span> Rambu: HIJAU (Normal)" },
+          yellow: { cls: "px-4 py-2 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-sm border border-amber-300 flex items-center gap-2", html: "<span>🟡</span> Rambu: KUNING (Waspada)" },
+          red:    { cls: "px-4 py-2 rounded-xl bg-rose-100 text-rose-800 font-extrabold text-sm border border-rose-300 flex items-center gap-2 animate-pulse", html: "<span>🔴</span> Rambu: MERAH (Bahaya!)" }
+        },
+        en: {
+          green:  { cls: "px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-sm border border-emerald-300 flex items-center gap-2", html: "<span>🟢</span> Signal: GREEN (Normal)" },
+          yellow: { cls: "px-4 py-2 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-sm border border-amber-300 flex items-center gap-2", html: "<span>🟡</span> Signal: YELLOW (Caution)" },
+          red:    { cls: "px-4 py-2 rounded-xl bg-rose-100 text-rose-800 font-extrabold text-sm border border-rose-300 flex items-center gap-2 animate-pulse", html: "<span>🔴</span> Signal: RED (Danger!)" }
+        }
+      };
+
+      let lastTrafficColor = "green";
+      const origUpdateTrafficLight = window.updateTrafficLight;
+      window.updateTrafficLight = function (color) {
+        lastTrafficColor = color || "green";
+        const badge = document.getElementById("traffic-light-badge");
+        const meta = (TRAFFIC_META[currentLang] || TRAFFIC_META.id)[lastTrafficColor] || TRAFFIC_META.id.green;
+        if (badge) {
+          badge.className = meta.cls;
+          badge.innerHTML = meta.html;
+        } else if (typeof origUpdateTrafficLight === "function") {
+          origUpdateTrafficLight(lastTrafficColor);
+        }
+      };
+
+      const prevApplyLang = window.applyLanguage;
+      window.applyLanguage = function (lang) {
+        if (typeof prevApplyLang === "function") prevApplyLang(lang);
+        const d5Rows = document.querySelectorAll("#stage-2-content tbody tr");
+        const targetRows = (i18n[currentLang] && i18n[currentLang].d5Rows) || [];
+        d5Rows.forEach((tr, r) => {
+          if (!targetRows[r]) return;
+          tr.querySelectorAll("td").forEach((td, c) => {
+            if (targetRows[r][c]) td.innerHTML = targetRows[r][c];
+          });
+        });
+        window.updateTrafficLight(lastTrafficColor);
       };
 
       document.addEventListener("DOMContentLoaded", () => {
